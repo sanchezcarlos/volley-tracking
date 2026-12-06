@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>#6 Olivia Sanchez — iPhone 16 Pro Tracker</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1a2642;
+      --border: #2a3b5e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --good-bg: rgba(34, 197, 94, 0.15);
+      --pass2-bg: rgba(56, 189, 248, 0.15);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.15);
+      --neutral-bg: rgba(100, 116, 139, 0.18);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.25;
+      padding:
+        max(6px, env(safe-area-inset-top))
+        max(10px, env(safe-area-inset-right))
+        max(8px, env(safe-area-inset-bottom))
+        max(10px, env(safe-area-inset-left));
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 8px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .player-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #04101e;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .player-input {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      width: 100%;
+      max-width: 185px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    select, button {
+      font: inherit;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    select {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 4px 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-accent {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-danger {
+      background: var(--bad-bg);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 6px;
+      align-items: start;
+    }
+
+    .skills-4col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .group {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .stat-btn {
+      width: 100%;
+      min-height: 36px;
+      padding: 4px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .stat-btn .lbl {
+      white-space: nowrap;
+    }
+
+    .stat-btn .cnt {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .s-good {
+      background: var(--good-bg);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .s-pass2 {
+      background: var(--pass2-bg);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .s-warn {
+      background: var(--warn-bg);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .s-bad {
+      background: var(--bad-bg);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .s-neutral {
+      background: var(--neutral-bg);
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-4col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 6px;
+    }
+
+    .kpi-lbl {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin: 1px 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.65rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 4px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .panel-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px;
+      max-height: 138px;
+      overflow-y: auto;
+      font-size: 0.74rem;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px 8px;
+    }
+
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .mini-row strong {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .log-row:last-child, .mini-row:last-child {
+      border-bottom: none;
+    }
+
+    .export-bar {
+      display: flex;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .export-bar .btn {
+      flex: 1;
+      text-align: center;
+      padding: 4px 6px;
+      font-size: 0.72rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      right: max(12px, env(safe-area-inset-right));
+      background: var(--accent);
+      color: #04101e;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 720px) and (orientation: portrait) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .skills-4col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card topbar">
+      <div class="player-wrap">
+        <span class="badge">#6</span>
+        <input id="playerLabelInput" class="player-input" type="text" value="#6 Olivia Sanchez" aria-label="Tracked Player" />
+      </div>
+      <div class="toolbar">
+        <select id="sessionTagSelect" aria-label="Set or Segment">
+          <option value="Set 1">Set 1</option>
+          <option value="Set 2">Set 2</option>
+          <option value="Set 3">Set 3</option>
+          <option value="Practice">Practice</option>
+        </select>
+        <button id="undoBtn" class="btn btn-accent" type="button">Undo</button>
+        <button id="resetBtn" class="btn btn-danger" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="card skills-4col">
+        <div class="group">
+          <h3 class="group-title">Attack</h3>
+          <button class="stat-btn s-good" data-action="kill" type="button">
+            <span class="lbl">Kill</span><span class="cnt" id="cnt-kill">0</span>
+          </button>
+          <button class="stat-btn s-neutral" data-action="inPlayAttack" type="button">
+            <span class="lbl">Attempt</span><span class="cnt" id="cnt-inPlayAttack">0</span>
+          </button>
+          <button class="stat-btn s-bad" data-action="attackError" type="button">
+            <span class="lbl">Att Err</span><span class="cnt" id="cnt-attackError">0</span>
+          </button>
+        </div>
+
+        <div class="group">
+          <h3 class="group-title">Pass (0–3)</h3>
+          <button class="stat-btn s-good" data-action="pass3" type="button">
+            <span class="lbl">Pass 3</span><span class="cnt" id="cnt-pass3">0</span>
+          </button>
+          <button class="stat-btn s-pass2" data-action="pass2" type="button">
+            <span class="lbl">Pass 2</span><span class="cnt" id="cnt-pass2">0</span>
+          </button>
+          <button class="stat-btn s-warn" data-action="pass1" type="button">
+            <span class="lbl">Pass 1</span><span class="cnt" id="cnt-pass1">0</span>
+          </button>
+          <button class="stat-btn s-bad" data-action="pass0" type="button">
+            <span class="lbl">Pass 0</span><span class="cnt" id="cnt-pass0">0</span>
+          </button>
+        </div>
+
+        <div class="group">
+          <h3 class="group-title">Serve</h3>
+          <button class="stat-btn s-good" data-action="ace" type="button">
+            <span class="lbl">Ace</span><span class="cnt" id="cnt-ace">0</span>
+          </button>
+          <button class="stat-btn s-neutral" data-action="inPlayServe" type="button">
+            <span class="lbl">Srv In</span><span class="cnt" id="cnt-inPlayServe">0</span>
+          </button>
+          <button class="stat-btn s-bad" data-action="serveError" type="button">
+            <span class="lbl">Srv Err</span><span class="cnt" id="cnt-serveError">0</span>
+          </button>
+        </div>
+
+        <div class="group">
+          <h3 class="group-title">Def / Set / Net</h3>
+          <button class="stat-btn s-good" data-action="dig" type="button">
+            <span class="lbl">Dig</span><span class="cnt" id="cnt-dig">0</span>
+          </button>
+          <button class="stat-btn s-good" data-action="assist" type="button">
+            <span class="lbl">Assist</span><span class="cnt" id="cnt-assist">0</span>
+          </button>
+          <button class="stat-btn s-good" data-action="blockPoint" type="button">
+            <span class="lbl">Block</span><span class="cnt" id="cnt-blockPoint">0</span>
+          </button>
+          <button class="stat-btn s-bad" data-action="otherError" type="button">
+            <span class="lbl">BH/Net Err</span><span class="cnt" id="cnt-otherError">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="card kpi-4col" id="kpiRow"></div>
+
+        <div class="card">
+          <div class="tabs">
+            <button id="tabStatsBtn" class="tab-btn active" type="button">Breakdown</button>
+            <button id="tabLogBtn" class="tab-btn" type="button">Play Log</button>
+          </div>
+          <div id="tabPanel" class="panel-box"></div>
+          <div class="export-bar">
+            <button id="copySummaryBtn" class="btn" type="button">Copy Summary</button>
+            <button id="exportJsonBtn" class="btn" type="button">JSON</button>
+            <button id="exportCsvBtn" class="btn" type="button">CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "olivia_sanchez_vb_16pro_v1";
+
+    const ACTIONS = {
