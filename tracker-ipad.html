@@ -123,55 +123,62 @@
       flex: 1 1 580px;
     }
 
-    .sets-stack {
+    .set-meter {
       display: flex;
       flex-direction: column;
       gap: 8px;
-    }
-
-    .set-box {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--accent);
       border-radius: 8px;
-      padding: 8px 10px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      padding: 10px;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.22);
     }
 
-    .set-box.active-set {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.13);
-      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    .set-meter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .set-select-btn {
-      width: 100%;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      padding: 5px 10px;
-      font-size: 0.82rem;
+    .set-meter-title {
+      font-size: 0.84rem;
       font-weight: 800;
-      color: var(--muted);
-      text-align: center;
+      color: var(--accent);
       letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .set-pills {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .set-pill-btn {
+      padding: 4px 10px;
+      min-height: 30px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
       border-radius: 6px;
     }
 
-    .set-box.active-set .set-select-btn {
+    .set-pill-btn.active {
+      background: rgba(56, 189, 248, 0.2);
       color: var(--accent);
-      border-color: rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.55);
     }
 
     .set-inputs {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--muted);
     }
@@ -179,16 +186,18 @@
     .side-score {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .side-lbl {
-      min-width: 14px;
+      min-width: 34px;
       color: var(--text);
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
     }
 
     .set-num {
-      width: 42px;
+      width: 44px;
       min-height: 36px;
       background: var(--bg);
       color: var(--text);
@@ -215,7 +224,7 @@
     }
 
     .pt-btn {
-      padding: 6px 9px;
+      padding: 6px 10px;
       min-width: 34px;
       min-height: 36px;
       font-size: 0.84rem;
@@ -225,28 +234,89 @@
       flex-shrink: 0;
     }
 
-    .pt-mva {
+    .pt-plus {
       background: var(--good-bg);
       color: #86efac;
       border-color: rgba(34, 197, 94, 0.45);
     }
 
-    .pt-away {
-      background: var(--warn-bg);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.45);
-    }
-
     .pt-minus {
-      background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
-      border-color: rgba(148, 163, 184, 0.35);
+      background: var(--bad-bg);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
     .pt-timeout {
       background: rgba(56, 189, 248, 0.16);
       color: #7dd3fc;
       border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .rot-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .rot-badge-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .rot-current {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rot-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .rot-pill-btn {
+      padding: 4px 7px;
+      min-height: 28px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .rot-pill-btn.active {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.55);
+    }
+
+    .rot-step-btn {
+      padding: 4px 8px;
+      min-height: 28px;
+      min-width: 28px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 6px;
+      line-height: 1;
     }
 
     button {
@@ -268,12 +338,6 @@
       font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
-    }
-
-    .btn-good {
-      background: var(--good-bg);
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.45);
     }
 
     .btn-accent {
@@ -640,7 +704,6 @@
           <input id="playerLabelInput" class="player-input" type="text" value="#6 Olivia Sanchez" aria-label="Tracked Player" />
         </div>
         <div class="toolbar">
-          <button id="startSetBtn" class="btn btn-good" type="button" title="Log active set start timestamp to sync with video recording">Start Set</button>
           <button id="undoBtn" class="btn btn-accent" type="button">Undo</button>
           <button id="resetBtn" class="btn btn-danger" type="button">Reset</button>
         </div>
@@ -659,7 +722,7 @@
           <button class="stat-btn s-neutral" data-action="inPlayServe" type="button">
             <span class="lbl">Srv In</span><span class="cnt" id="cnt-inPlayServe">0</span>
           </button>
-          <button class="stat-btn s-bad" data-action="serveError" type="button" title="Service Error (+1 Away active set)">
+          <button class="stat-btn s-bad" data-action="serveError" type="button" title="Service Error (+1 OPP active set)">
             <span class="lbl">Srv Err</span><span class="cnt" id="cnt-serveError">0</span>
           </button>
         </div>
@@ -672,10 +735,10 @@
           <button class="stat-btn s-pass2" data-action="pass2" type="button" title="Playable pass with setter options">
             <span class="lbl">Good</span><span class="cnt" id="cnt-pass2">0</span>
           </button>
-          <button class="stat-btn s-warn" data-action="pass1" type="button" title="Off-target / out-of-system scramble">
+          <button class="stat-btn s-neutral" data-action="pass1" type="button" title="Off-target / out-of-system scramble">
             <span class="lbl">Off-Tgt</span><span class="cnt" id="cnt-pass1">0</span>
           </button>
-          <button class="stat-btn s-bad" data-action="pass0" type="button" title="Reception error / shank (+1 Away active set)">
+          <button class="stat-btn s-bad" data-action="pass0" type="button" title="Reception error / shank (+1 OPP active set)">
             <span class="lbl">Rec Err</span><span class="cnt" id="cnt-pass0">0</span>
           </button>
         </div>
@@ -691,7 +754,7 @@
           <button class="stat-btn s-good" data-action="blockKill" type="button" title="Blk Kill: Stuff block winning the point outright (+1 Net point and +1 MVA score in the active set)">
             <span class="lbl">Blk Kill</span><span class="cnt" id="cnt-blockKill">0</span>
           </button>
-          <button class="stat-btn s-bad" data-action="attackError" type="button" title="Attack Error (+1 Away active set)">
+          <button class="stat-btn s-bad" data-action="attackError" type="button" title="Attack Error (+1 OPP active set)">
             <span class="lbl">Att Err</span><span class="cnt" id="cnt-attackError">0</span>
           </button>
         </div>
@@ -707,81 +770,56 @@
           <button class="stat-btn s-pass2" data-action="blockTouch" type="button" title="Blk Tch: Soft block or net touch slowing/deflecting a hit while the rally continues (no auto score change)">
             <span class="lbl">Blk Tch</span><span class="cnt" id="cnt-blockTouch">0</span>
           </button>
-          <button class="stat-btn s-bad" data-action="otherError" type="button" title="BH/Net Err: Ball-handling fault (double/lift/throw) or net violation (+1 error and +1 Away score in the active set)">
+          <button class="stat-btn s-bad" data-action="otherError" type="button" title="BH/Net Err: Ball-handling fault (double/lift/throw) or net violation (+1 error and +1 OPP score in the active set)">
             <span class="lbl">BH/Net Err</span><span class="cnt" id="cnt-otherError">0</span>
           </button>
         </div>
       </div>
 
       <div class="right-col">
-        <div class="card sets-stack" aria-label="3 Set Scores">
-          <div class="set-box active-set" id="setBox-1">
-            <button class="set-select-btn" data-set="1" type="button" title="Tap to set S1 active for auto-points">S1 ●</button>
-            <div class="set-inputs">
-              <span class="side-score">
-                <span class="side-lbl" title="MVA Set 1">M</span>
-                <input id="s1Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 1 MVA" />
-                <span class="step-group">
-                  <button class="pt-btn pt-mva" data-score="s1Mva" data-delta="1" data-set-num="1" type="button" aria-label="Add point Set 1 MVA">+1</button>
-                  <button class="pt-btn pt-minus" data-score="s1Mva" data-delta="-1" data-set-num="1" type="button" aria-label="Subtract point Set 1 MVA">-1</button>
-                  <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="1" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 1 MVA">T</button>
-                </span>
-              </span>
-              <span class="side-score">
-                <span class="side-lbl" title="Away Set 1">A</span>
-                <input id="s1Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 1 Away" />
-                <span class="step-group">
-                  <button class="pt-btn pt-away" data-score="s1Away" data-delta="1" data-set-num="1" type="button" aria-label="Add point Set 1 Away">+1</button>
-                  <button class="pt-btn pt-minus" data-score="s1Away" data-delta="-1" data-set-num="1" type="button" aria-label="Subtract point Set 1 Away">-1</button>
-                  <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="1" type="button" title="Log Timeout for Away" aria-label="Timeout Set 1 Away">T</button>
-                </span>
-              </span>
+        <div class="card set-meter" aria-label="Active Set Score and Timeout Meter">
+          <div class="set-meter-header">
+            <span class="set-meter-title" id="activeSetMeterTitle">Set 1 Meter</span>
+            <div class="set-pills" role="group" aria-label="Select Active Set or Log Set Start">
+              <button class="set-pill-btn active" data-set="1" type="button" title="Tap to select S1; tap again when active to log Set 1 start">S1 ●</button>
+              <button class="set-pill-btn" data-set="2" type="button" title="Tap to select S2; tap again when active to log Set 2 start">S2</button>
+              <button class="set-pill-btn" data-set="3" type="button" title="Tap to select S3; tap again when active to log Set 3 start">S3</button>
             </div>
           </div>
-          <div class="set-box" id="setBox-2">
-            <button class="set-select-btn" data-set="2" type="button" title="Tap to set S2 active for auto-points">S2</button>
-            <div class="set-inputs">
-              <span class="side-score">
-                <span class="side-lbl" title="MVA Set 2">M</span>
-                <input id="s2Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 2 MVA" />
-                <span class="step-group">
-                  <button class="pt-btn pt-mva" data-score="s2Mva" data-delta="1" data-set-num="2" type="button" aria-label="Add point Set 2 MVA">+1</button>
-                  <button class="pt-btn pt-minus" data-score="s2Mva" data-delta="-1" data-set-num="2" type="button" aria-label="Subtract point Set 2 MVA">-1</button>
-                  <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="2" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 2 MVA">T</button>
-                </span>
+          <div class="set-inputs">
+            <span class="side-score">
+              <span class="side-lbl" title="MVA Score">MVA</span>
+              <input id="activeMvaScore" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Active Set MVA Score" />
+              <span class="step-group">
+                <button class="pt-btn pt-plus" id="mvaPlusBtn" type="button" aria-label="Add point MVA">+1</button>
+                <button class="pt-btn pt-minus" id="mvaMinusBtn" type="button" aria-label="Subtract point MVA">-1</button>
+                <button class="pt-btn pt-timeout" id="mvaTimeoutBtn" type="button" title="Log Timeout for MVA" aria-label="Timeout MVA">T</button>
               </span>
-              <span class="side-score">
-                <span class="side-lbl" title="Away Set 2">A</span>
-                <input id="s2Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 2 Away" />
-                <span class="step-group">
-                  <button class="pt-btn pt-away" data-score="s2Away" data-delta="1" data-set-num="2" type="button" aria-label="Add point Set 2 Away">+1</button>
-                  <button class="pt-btn pt-minus" data-score="s2Away" data-delta="-1" data-set-num="2" type="button" aria-label="Subtract point Set 2 Away">-1</button>
-                  <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="2" type="button" title="Log Timeout for Away" aria-label="Timeout Set 2 Away">T</button>
-                </span>
+            </span>
+            <span class="side-score">
+              <span class="side-lbl" title="OPP Score">OPP</span>
+              <input id="activeOppScore" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Active Set OPP Score" />
+              <span class="step-group">
+                <button class="pt-btn pt-plus" id="oppPlusBtn" type="button" aria-label="Add point OPP">+1</button>
+                <button class="pt-btn pt-minus" id="oppMinusBtn" type="button" aria-label="Subtract point OPP">-1</button>
+                <button class="pt-btn pt-timeout" id="oppTimeoutBtn" type="button" title="Log Timeout for OPP" aria-label="Timeout OPP">T</button>
               </span>
-            </div>
+            </span>
           </div>
-          <div class="set-box" id="setBox-3">
-            <button class="set-select-btn" data-set="3" type="button" title="Tap to set S3 active for auto-points">S3</button>
-            <div class="set-inputs">
-              <span class="side-score">
-                <span class="side-lbl" title="MVA Set 3">M</span>
-                <input id="s3Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 3 MVA" />
-                <span class="step-group">
-                  <button class="pt-btn pt-mva" data-score="s3Mva" data-delta="1" data-set-num="3" type="button" aria-label="Add point Set 3 MVA">+1</button>
-                  <button class="pt-btn pt-minus" data-score="s3Mva" data-delta="-1" data-set-num="3" type="button" aria-label="Subtract point Set 3 MVA">-1</button>
-                  <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="3" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 3 MVA">T</button>
-                </span>
-              </span>
-              <span class="side-score">
-                <span class="side-lbl" title="Away Set 3">A</span>
-                <input id="s3Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 3 Away" />
-                <span class="step-group">
-                  <button class="pt-btn pt-away" data-score="s3Away" data-delta="1" data-set-num="3" type="button" aria-label="Add point Set 3 Away">+1</button>
-                  <button class="pt-btn pt-minus" data-score="s3Away" data-delta="-1" data-set-num="3" type="button" aria-label="Subtract point Set 3 Away">-1</button>
-                  <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="3" type="button" title="Log Timeout for Away" aria-label="Timeout Set 3 Away">T</button>
-                </span>
-              </span>
+          <div class="rot-strip" aria-label="MVA Home Rotation Indicator">
+            <span class="rot-badge-wrap">
+              <span>MVA Rot</span>
+              <span class="rot-current" id="mvaRotBadge">R1</span>
+            </span>
+            <div class="rot-controls">
+              <button class="rot-step-btn" id="rotPrevBtn" type="button" title="Previous rotation" aria-label="Previous MVA Rotation">‹</button>
+              <button class="rot-pill-btn active" data-rot="1" type="button">R1</button>
+              <button class="rot-pill-btn" data-rot="2" type="button">R2</button>
+              <button class="rot-pill-btn" data-rot="3" type="button">R3</button>
+              <button class="rot-pill-btn" data-rot="4" type="button">R4</button>
+              <button class="rot-pill-btn" data-rot="5" type="button">R5</button>
+              <button class="rot-pill-btn" data-rot="6" type="button">R6</button>
+              <button class="rot-step-btn" id="rotNextBtn" type="button" title="Next rotation" aria-label="Next MVA Rotation">›</button>
             </div>
           </div>
         </div>
@@ -817,7 +855,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v23";
+      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v28";
 
       const ACTIONS = {
         ace: "Ace",
@@ -838,8 +876,8 @@
       };
 
       const AUTO_MVA_POINT_ACTIONS = new Set(["kill", "ace", "blockKill"]);
-      const AUTO_AWAY_POINT_ACTIONS = new Set(["serveError", "pass0", "attackError", "otherError"]);
-      const SET_FIELDS = ["s1Mva", "s1Away", "s2Mva", "s2Away", "s3Mva", "s3Away"];
+      const AUTO_OPP_POINT_ACTIONS = new Set(["serveError", "pass0", "attackError", "otherError"]);
+      const SET_FIELDS = ["s1Mva", "s1Opp", "s2Mva", "s2Opp", "s3Mva", "s3Opp"];
 
       function showError(err) {
         const el = document.getElementById("errBanner");
@@ -868,12 +906,42 @@
         return n === 2 || n === 3 ? n : 1;
       }
 
+      function sanitizeRotation(val) {
+        const n = parseInt(val, 10);
+        return n >= 1 && n <= 6 ? n : 1;
+      }
+
+      function defaultLastScorerBySet() {
+        return { 1: null, 2: null, 3: null };
+      }
+
+      function sanitizeLastScorerBySet(raw) {
+        const clean = defaultLastScorerBySet();
+        if (!raw || typeof raw !== "object") return clean;
+        [1, 2, 3].forEach(function (n) {
+          const v = raw[n] !== undefined ? raw[n] : raw[String(n)];
+          if (v === "MVA") {
+            clean[n] = "MVA";
+          } else if (v === "OPP" || v === "Away") {
+            clean[n] = "OPP";
+          } else {
+            clean[n] = null;
+          }
+        });
+        return clean;
+      }
+
+      function scoreFieldFor(setNum, side) {
+        const cleanSet = sanitizeSetNum(setNum);
+        return "s" + cleanSet + (side === "OPP" ? "Opp" : "Mva");
+      }
+
       function parseScoreField(field) {
-        const m = /^s([123])(Mva|Away)$/.exec(field);
+        const m = /^s([123])(Mva|Opp)$/.exec(field);
         if (!m) return null;
         return {
           setNum: parseInt(m[1], 10),
-          side: m[2] === "Mva" ? "MVA" : "Away"
+          side: m[2] === "Mva" ? "MVA" : "OPP"
         };
       }
 
@@ -884,13 +952,15 @@
       }
 
       function defaultSets() {
-        return { s1Mva: 0, s1Away: 0, s2Mva: 0, s2Away: 0, s3Mva: 0, s3Away: 0 };
+        return { s1Mva: 0, s1Opp: 0, s2Mva: 0, s2Opp: 0, s3Mva: 0, s3Opp: 0 };
       }
 
       function defaultState() {
         return {
           playerLabel: "#6 Olivia Sanchez",
           activeSet: 1,
+          mvaRotation: 1,
+          lastScorerBySet: defaultLastScorerBySet(),
           sets: defaultSets(),
           activeTab: "stats",
           counts: defaultCounts(),
@@ -906,7 +976,9 @@
           if (!p || typeof p !== "object") return defaultState();
           const cleanSets = defaultSets();
           SET_FIELDS.forEach(function (f) {
-            cleanSets[f] = sanitizeScore(p.sets && p.sets[f]);
+            const legacyField = f.replace(/Opp$/, "Away");
+            const val = (p.sets && p.sets[f] !== undefined) ? p.sets[f] : (p.sets && p.sets[legacyField]);
+            cleanSets[f] = sanitizeScore(val);
           });
           const cleanCounts = defaultCounts();
           if (p.counts && typeof p.counts === "object") {
@@ -917,6 +989,8 @@
           return {
             playerLabel: typeof p.playerLabel === "string" && p.playerLabel.trim() ? p.playerLabel : "#6 Olivia Sanchez",
             activeSet: sanitizeSetNum(p.activeSet),
+            mvaRotation: sanitizeRotation(p.mvaRotation),
+            lastScorerBySet: sanitizeLastScorerBySet(p.lastScorerBySet),
             sets: cleanSets,
             activeTab: p.activeTab === "log" ? "log" : "stats",
             counts: cleanCounts,
@@ -981,16 +1055,87 @@
       }
 
       function setsLine(s) {
-        return "S1 MVA " + s.s1Mva + "-" + s.s1Away + " | S2 MVA " + s.s2Mva + "-" + s.s2Away + " | S3 MVA " + s.s3Mva + "-" + s.s3Away;
+        return "S1 MVA " + s.s1Mva + "-" + s.s1Opp + " | S2 MVA " + s.s2Mva + "-" + s.s2Opp + " | S3 MVA " + s.s3Mva + "-" + s.s3Opp;
       }
 
-      function setActiveSet(num) {
-        state.activeSet = sanitizeSetNum(num);
+      function applyRotationInternal(nextRot, reasonSuffix, nowTimeStr, setNum) {
+        const cleanRot = sanitizeRotation(nextRot);
+        const prevRot = sanitizeRotation(state.mvaRotation);
+        if (cleanRot === prevRot) return false;
+        state.mvaRotation = cleanRot;
+        const s = state.sets;
+        state.history.unshift({
+          key: "rotation",
+          isRotationEntry: true,
+          prevRotation: prevRot,
+          label: "MVA Rot: R" + prevRot + " -> R" + cleanRot + (reasonSuffix ? " (" + reasonSuffix + ")" : ""),
+          setTag: "S" + sanitizeSetNum(setNum || state.activeSet),
+          autoScoreField: null,
+          setsSnap: s.s1Mva + "-" + s.s1Opp + " / " + s.s2Mva + "-" + s.s2Opp + " / " + s.s3Mva + "-" + s.s3Opp,
+          time: nowTimeStr || formatTimeHMS(new Date())
+        });
+        return true;
+      }
+
+      function setMvaRotation(nextRot) {
+        const changed = applyRotationInternal(nextRot, "Manual", formatTimeHMS(new Date()), state.activeSet);
+        if (!changed) return;
+        saveState();
+        render();
+        toast("MVA Rotation R" + sanitizeRotation(nextRot));
+      }
+
+      function stepMvaRotation(delta) {
+        const cur = sanitizeRotation(state.mvaRotation);
+        const wrapped = ((cur - 1 + delta) % 6 + 6) % 6 + 1;
+        setMvaRotation(wrapped);
+      }
+
+      function handlePointAwarded(setNum, side, nowTimeStr) {
+        const cleanSet = sanitizeSetNum(setNum);
+        const prevLastScorer = state.lastScorerBySet[cleanSet];
+        let recoveredServe = false;
+
+        if (side === "MVA" && prevLastScorer === "OPP") {
+          const curRot = sanitizeRotation(state.mvaRotation);
+          const nextRot = (curRot % 6) + 1;
+          recoveredServe = applyRotationInternal(nextRot, "Serve Recovery", nowTimeStr, cleanSet);
+        }
+
+        state.lastScorerBySet[cleanSet] = side;
+        return recoveredServe;
+      }
+
+      function logStartSet(setNum) {
+        const targetSet = sanitizeSetNum(setNum);
+        const s = state.sets;
+        const nowTime = formatTimeHMS(new Date());
+        state.history.unshift({
+          key: "setStart",
+          isMarker: true,
+          label: "Start Set " + targetSet + " (Rec Sync)",
+          setTag: "S" + targetSet,
+          autoScoreField: null,
+          setsSnap: s.s1Mva + "-" + s.s1Opp + " / " + s.s2Mva + "-" + s.s2Opp + " / " + s.s3Mva + "-" + s.s3Opp,
+          time: nowTime
+        });
+        saveState();
+        render();
+        toast("Start Set " + targetSet + " logged @ " + nowTime);
+      }
+
+      function handleSetPillClick(num) {
+        const targetSet = sanitizeSetNum(num);
+        if (state.activeSet === targetSet) {
+          logStartSet(targetSet);
+          return;
+        }
+        state.activeSet = targetSet;
         saveState();
         render();
       }
 
-      function appendScoreLog(field, prevVal, nextVal, setNumOverride) {
+      function appendScoreLog(field, prevVal, nextVal, setNumOverride, nowTimeStr) {
         const info = parseScoreField(field);
         if (!info) return;
         const setNum = setNumOverride ? sanitizeSetNum(setNumOverride) : info.setNum;
@@ -1009,18 +1154,19 @@
           isScoreEntry: true,
           scoreField: field,
           prevScoreVal: prevVal,
+          prevLastScorer: state.lastScorerBySet[setNum],
+          setNum: setNum,
           label: "Manual Score: " + actionDesc,
           setTag: "S" + setNum,
           autoScoreField: null,
-          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
-          time: formatTimeHMS(new Date())
+          setsSnap: s.s1Mva + "-" + s.s1Opp + " / " + s.s2Mva + "-" + s.s2Opp + " / " + s.s3Mva + "-" + s.s3Opp,
+          time: nowTimeStr || formatTimeHMS(new Date())
         });
       }
 
-      function logTimeout(teamName, setNumOverride) {
-        const cleanTeam = teamName === "Away" ? "Away" : "MVA";
-        const setNum = setNumOverride ? sanitizeSetNum(setNumOverride) : state.activeSet;
-        if (setNumOverride) state.activeSet = setNum;
+      function logTimeout(teamName) {
+        const cleanTeam = teamName === "OPP" ? "OPP" : "MVA";
+        const setNum = state.activeSet;
         const s = state.sets;
         const nowTime = formatTimeHMS(new Date());
         state.history.unshift({
@@ -1029,90 +1175,129 @@
           label: "Timeout — " + cleanTeam,
           setTag: "S" + setNum,
           autoScoreField: null,
-          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
+          setsSnap: s.s1Mva + "-" + s.s1Opp + " / " + s.s2Mva + "-" + s.s2Opp + " / " + s.s3Mva + "-" + s.s3Opp,
           time: nowTime
         });
         saveState();
         render();
-        toast("Timeout logged for " + cleanTeam);
-      }
-
-      function logStartSet() {
-        const s = state.sets;
-        const nowTime = formatTimeHMS(new Date());
-        const setNum = state.activeSet;
-        state.history.unshift({
-          key: "setStart",
-          isMarker: true,
-          label: "Start Set " + setNum + " (Rec Sync)",
-          setTag: "S" + setNum,
-          autoScoreField: null,
-          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
-          time: nowTime
-        });
-        saveState();
-        render();
-        toast("Start Set " + setNum + " logged @ " + nowTime);
+        toast("Timeout logged for " + cleanTeam + " (S" + setNum + ")");
       }
 
       function logAction(key) {
         if (!ACTIONS[key]) return;
         state.counts[key] += 1;
+        const nowTime = formatTimeHMS(new Date());
+        const setNum = sanitizeSetNum(state.activeSet);
 
         let autoScoreField = null;
+        let prevLastScorer = state.lastScorerBySet[setNum];
+        let recoveredServe = false;
+
         if (AUTO_MVA_POINT_ACTIONS.has(key)) {
-          autoScoreField = "s" + state.activeSet + "Mva";
+          autoScoreField = "s" + setNum + "Mva";
           state.sets[autoScoreField] = sanitizeScore(state.sets[autoScoreField]) + 1;
-        } else if (AUTO_AWAY_POINT_ACTIONS.has(key)) {
-          autoScoreField = "s" + state.activeSet + "Away";
+          recoveredServe = handlePointAwarded(setNum, "MVA", nowTime);
+        } else if (AUTO_OPP_POINT_ACTIONS.has(key)) {
+          autoScoreField = "s" + setNum + "Opp";
           state.sets[autoScoreField] = sanitizeScore(state.sets[autoScoreField]) + 1;
+          recoveredServe = handlePointAwarded(setNum, "OPP", nowTime);
         }
 
         const s = state.sets;
         state.history.unshift({
           key: key,
           label: ACTIONS[key],
-          setTag: "S" + state.activeSet,
+          setTag: "S" + setNum,
+          setNum: setNum,
           autoScoreField: autoScoreField,
-          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
-          time: formatTimeHMS(new Date())
+          prevLastScorer: prevLastScorer,
+          didRecoverServe: recoveredServe,
+          setsSnap: s.s1Mva + "-" + s.s1Opp + " / " + s.s2Mva + "-" + s.s2Opp + " / " + s.s3Mva + "-" + s.s3Opp,
+          time: nowTime
         });
         saveState();
         render();
+        if (recoveredServe) {
+          toast("Serve recovered → MVA Rot R" + sanitizeRotation(state.mvaRotation));
+        }
       }
 
-      function stepScorePoint(field, delta, setNum) {
-        if (SET_FIELDS.indexOf(field) === -1) return;
-        if (setNum) state.activeSet = sanitizeSetNum(setNum);
+      function stepActiveScore(side, delta) {
+        const setNum = sanitizeSetNum(state.activeSet);
+        const field = scoreFieldFor(setNum, side);
         const prevVal = sanitizeScore(state.sets[field]);
-        const nextVal = Math.max(0, prevVal + (parseInt(delta, 10) || 0));
+        const cleanDelta = parseInt(delta, 10) || 0;
+        const nextVal = Math.max(0, prevVal + cleanDelta);
+        const nowTime = formatTimeHMS(new Date());
+        const prevScorer = state.lastScorerBySet[setNum];
+
         state.sets[field] = nextVal;
-        appendScoreLog(field, prevVal, nextVal, setNum);
+        let recoveredServe = false;
+        if (nextVal > prevVal) {
+          recoveredServe = handlePointAwarded(setNum, side === "OPP" ? "OPP" : "MVA", nowTime);
+        }
+        appendScoreLog(field, prevVal, nextVal, setNum, nowTime);
+        if (state.history[0] && state.history[0].isScoreEntry) {
+          state.history[0].prevLastScorer = prevScorer;
+          state.history[0].didRecoverServe = recoveredServe;
+        }
         saveState();
         render();
+        if (recoveredServe) {
+          toast("Serve recovered → MVA Rot R" + sanitizeRotation(state.mvaRotation));
+        }
       }
 
-      function handleDirectScoreChange(field, rawValue) {
-        if (SET_FIELDS.indexOf(field) === -1) return;
+      function handleActiveScoreInput(side, rawValue) {
+        const setNum = sanitizeSetNum(state.activeSet);
+        const field = scoreFieldFor(setNum, side);
         const prevVal = sanitizeScore(state.sets[field]);
         const nextVal = sanitizeScore(rawValue);
         if (nextVal === prevVal) return;
+        const nowTime = formatTimeHMS(new Date());
+        const prevScorer = state.lastScorerBySet[setNum];
+
         state.sets[field] = nextVal;
-        appendScoreLog(field, prevVal, nextVal);
+        let recoveredServe = false;
+        if (nextVal > prevVal) {
+          recoveredServe = handlePointAwarded(setNum, side === "OPP" ? "OPP" : "MVA", nowTime);
+        }
+        appendScoreLog(field, prevVal, nextVal, setNum, nowTime);
+        if (state.history[0] && state.history[0].isScoreEntry) {
+          state.history[0].prevLastScorer = prevScorer;
+          state.history[0].didRecoverServe = recoveredServe;
+        }
         saveState();
         render();
+        if (recoveredServe) {
+          toast("Serve recovered → MVA Rot R" + sanitizeRotation(state.mvaRotation));
+        }
       }
 
       function undoLast() {
         const last = state.history.shift();
         if (!last) return toast("Nothing to undo");
-        if (last.isScoreEntry && last.scoreField && typeof last.prevScoreVal === "number") {
+
+        if (last.didRecoverServe && state.history[0] && state.history[0].isRotationEntry && typeof state.history[0].prevRotation === "number") {
+          const rotEntry = state.history.shift();
+          state.mvaRotation = sanitizeRotation(rotEntry.prevRotation);
+        }
+
+        if (last.isRotationEntry && typeof last.prevRotation === "number") {
+          state.mvaRotation = sanitizeRotation(last.prevRotation);
+        } else if (last.isScoreEntry && last.scoreField && typeof last.prevScoreVal === "number") {
           state.sets[last.scoreField] = sanitizeScore(last.prevScoreVal);
+          if (last.setNum) {
+            state.lastScorerBySet[sanitizeSetNum(last.setNum)] = last.prevLastScorer || null;
+          }
         } else if (!last.isMarker && !last.isTimeout && state.counts[last.key] > 0) {
           state.counts[last.key] -= 1;
         }
         if (last.autoScoreField && state.sets[last.autoScoreField] > 0) {
           state.sets[last.autoScoreField] -= 1;
+          if (last.setNum) {
+            state.lastScorerBySet[sanitizeSetNum(last.setNum)] = last.prevLastScorer || null;
+          }
         }
         saveState();
         render();
@@ -1133,7 +1318,7 @@
         const c = state.counts;
         const m = metrics(c);
         return [
-          state.playerLabel + " | " + setsLine(state.sets),
+          state.playerLabel + " | Rot: R" + sanitizeRotation(state.mvaRotation) + " | " + setsLine(state.sets),
           "Srv Eff: " + m.srvEff + " | In%: " + m.srvInPct + " (Ace:" + c.ace + " In:" + c.inPlayServe + " SE:" + c.serveError + ")",
           "Pass: " + m.passRating + " | In-Sys%: " + m.inSysPct + " (Perf:" + c.pass3 + " Good:" + c.pass2 + " Off:" + c.pass1 + " Err:" + c.pass0 + ")",
           "Hit Eff: " + m.hitPct + " | Kill%: " + m.killPct + " (K:" + c.kill + " Att:" + m.att + " BlkK:" + c.blockKill + " AE:" + c.attackError + ")",
@@ -1142,7 +1327,7 @@
       }
 
       function playLogText() {
-        const header = state.playerLabel + " — Play Log (" + setsLine(state.sets) + ")";
+        const header = state.playerLabel + " — Play Log (Rot: R" + sanitizeRotation(state.mvaRotation) + " | " + setsLine(state.sets) + ")";
         if (!state.history.length) {
           return header + "\nNo plays logged yet.";
         }
@@ -1221,17 +1406,24 @@
 
       function render() {
         document.getElementById("playerLabelInput").value = state.playerLabel;
-        SET_FIELDS.forEach(function (f) {
-          document.getElementById(f).value = state.sets[f];
+
+        const curSet = sanitizeSetNum(state.activeSet);
+        document.getElementById("activeSetMeterTitle").textContent = "Set " + curSet + " Meter";
+        document.querySelectorAll(".set-pill-btn[data-set]").forEach(function (btn) {
+          const pillSet = parseInt(btn.dataset.set, 10);
+          const isActive = pillSet === curSet;
+          btn.classList.toggle("active", isActive);
+          btn.textContent = isActive ? "S" + pillSet + " ●" : "S" + pillSet;
         });
 
-        [1, 2, 3].forEach(function (n) {
-          const box = document.getElementById("setBox-" + n);
-          const btn = box.querySelector(".set-select-btn");
-          const isActive = state.activeSet === n;
-          box.classList.toggle("active-set", isActive);
-          btn.textContent = isActive ? "S" + n + " ●" : "S" + n;
+        const curRot = sanitizeRotation(state.mvaRotation);
+        document.getElementById("mvaRotBadge").textContent = "R" + curRot;
+        document.querySelectorAll(".rot-pill-btn[data-rot]").forEach(function (btn) {
+          btn.classList.toggle("active", parseInt(btn.dataset.rot, 10) === curRot);
         });
+
+        document.getElementById("activeMvaScore").value = state.sets[scoreFieldFor(curSet, "MVA")];
+        document.getElementById("activeOppScore").value = state.sets[scoreFieldFor(curSet, "OPP")];
 
         Object.keys(state.counts).forEach(function (k) {
           const el = document.getElementById("cnt-" + k);
@@ -1279,7 +1471,7 @@
                   : (h.isScoreEntry ? " score-row" : (h.isTimeout ? " timeout-row" : ""));
                 const labelStyle = h.isMarker
                   ? ' style="color:#86efac"'
-                  : (h.isScoreEntry ? ' style="color:#7dd3fc"' : (h.isTimeout ? ' style="color:#fcd34d"' : ""));
+                  : (h.isScoreEntry ? ' style="color:#7dd3fc"' : (h.isTimeout ? ' style="color:#fcd34d"' : (h.isRotationEntry ? ' style="color:#86efac"' : "")));
                 return '<div class="log-row' + markerClass + '"><span><strong' + labelStyle + '>' + h.label + '</strong> <span style="color:var(--muted)">(' + (h.setsSnap || "") + tagPart + ')</span></span><span style="color:var(--muted)">' + h.time + '</span></div>';
               }).join("")
             : '<div style="color:var(--muted)">No plays logged yet.</div>';
@@ -1290,23 +1482,34 @@
         document.querySelectorAll(".stat-btn[data-action]").forEach(function (b) {
           b.addEventListener("click", function () { logAction(b.dataset.action); });
         });
-        document.querySelectorAll(".set-select-btn[data-set]").forEach(function (b) {
-          b.addEventListener("click", function () { setActiveSet(b.dataset.set); });
+        document.querySelectorAll(".set-pill-btn[data-set]").forEach(function (b) {
+          b.addEventListener("click", function () { handleSetPillClick(b.dataset.set); });
         });
-        document.querySelectorAll(".pt-btn[data-score]").forEach(function (b) {
-          b.addEventListener("click", function () { stepScorePoint(b.dataset.score, b.dataset.delta, b.dataset.setNum); });
+        document.querySelectorAll(".rot-pill-btn[data-rot]").forEach(function (b) {
+          b.addEventListener("click", function () { setMvaRotation(b.dataset.rot); });
         });
-        document.querySelectorAll(".pt-timeout[data-timeout-team]").forEach(function (b) {
-          b.addEventListener("click", function () { logTimeout(b.dataset.timeoutTeam, b.dataset.setNum); });
+
+        document.getElementById("rotPrevBtn").addEventListener("click", function () { stepMvaRotation(-1); });
+        document.getElementById("rotNextBtn").addEventListener("click", function () { stepMvaRotation(1); });
+
+        document.getElementById("mvaPlusBtn").addEventListener("click", function () { stepActiveScore("MVA", 1); });
+        document.getElementById("mvaMinusBtn").addEventListener("click", function () { stepActiveScore("MVA", -1); });
+        document.getElementById("mvaTimeoutBtn").addEventListener("click", function () { logTimeout("MVA"); });
+
+        document.getElementById("oppPlusBtn").addEventListener("click", function () { stepActiveScore("OPP", 1); });
+        document.getElementById("oppMinusBtn").addEventListener("click", function () { stepActiveScore("OPP", -1); });
+        document.getElementById("oppTimeoutBtn").addEventListener("click", function () { logTimeout("OPP"); });
+
+        document.getElementById("activeMvaScore").addEventListener("change", function (e) {
+          handleActiveScoreInput("MVA", e.target.value);
         });
+        document.getElementById("activeOppScore").addEventListener("change", function (e) {
+          handleActiveScoreInput("OPP", e.target.value);
+        });
+
         document.getElementById("playerLabelInput").addEventListener("input", function (e) {
           state.playerLabel = e.target.value.trim() || "#6 Olivia Sanchez";
           saveState();
-        });
-        SET_FIELDS.forEach(function (f) {
-          document.getElementById(f).addEventListener("change", function (e) {
-            handleDirectScoreChange(f, e.target.value);
-          });
         });
         document.getElementById("tabStatsBtn").addEventListener("click", function () {
           state.activeTab = "stats";
@@ -1318,7 +1521,6 @@
           saveState();
           render();
         });
-        document.getElementById("startSetBtn").addEventListener("click", logStartSet);
         document.getElementById("undoBtn").addEventListener("click", undoLast);
         document.getElementById("resetBtn").addEventListener("click", resetSession);
 
