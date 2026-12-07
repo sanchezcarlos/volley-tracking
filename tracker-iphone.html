@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>#6 Olivia Sanchez — iPhone 16 Pro Tracker</title>
+  <title>VBTracker #6</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -14,14 +14,14 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --good: #22c55e;
-      --good-bg: rgba(34, 197, 94, 0.15);
-      --pass2-bg: rgba(56, 189, 248, 0.15);
+      --good-bg: rgba(34, 197, 94, 0.16);
+      --pass2-bg: rgba(56, 189, 248, 0.16);
       --warn: #f59e0b;
-      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-bg: rgba(245, 158, 11, 0.16);
       --bad: #ef4444;
-      --bad-bg: rgba(239, 68, 68, 0.15);
-      --neutral-bg: rgba(100, 116, 139, 0.18);
-      --radius: 8px;
+      --bad-bg: rgba(239, 68, 68, 0.16);
+      --neutral-bg: rgba(100, 116, 139, 0.2);
+      --radius: 10px;
     }
 
     * {
@@ -34,51 +34,60 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.25;
+      line-height: 1.3;
       padding:
-        max(6px, env(safe-area-inset-top))
-        max(10px, env(safe-area-inset-right))
-        max(8px, env(safe-area-inset-bottom))
-        max(10px, env(safe-area-inset-left));
+        max(10px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
     }
 
     .app {
-      max-width: 960px;
+      width: 100%;
+      max-width: none;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 6px 8px;
+      padding: 10px 12px;
     }
 
     .topbar {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .player-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       gap: 6px;
-      flex-wrap: nowrap;
+      min-width: 215px;
+      flex: 0 1 285px;
     }
 
     .player-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
-      min-width: 0;
-      flex: 1;
+      gap: 8px;
+      width: 100%;
     }
 
     .badge {
       background: var(--accent);
       color: #04101e;
       font-weight: 800;
-      font-size: 0.78rem;
-      padding: 3px 7px;
+      font-size: 0.85rem;
+      padding: 4px 8px;
       border-radius: 999px;
       flex-shrink: 0;
     }
@@ -87,24 +96,154 @@
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 7px;
-      font-size: 0.82rem;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.92rem;
       font-weight: 700;
       width: 100%;
-      max-width: 185px;
+      min-width: 0;
     }
 
     .toolbar {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .toolbar .btn {
+      flex: 1;
+      text-align: center;
+    }
+
+    .sets-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex: 1 1 580px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .set-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      flex: 1 1 210px;
+      min-width: 210px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .set-box.active-set {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .set-select-btn {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.04em;
+      border-radius: 6px;
+    }
+
+    .set-box.active-set .set-select-btn {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .set-inputs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .side-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .set-num {
+      width: 36px;
+      min-height: 32px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 2px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      -moz-appearance: textfield;
+    }
+
+    .set-num::-webkit-outer-spin-button,
+    .set-num::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .step-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .pt-btn {
+      padding: 5px 7px;
+      min-width: 28px;
+      min-height: 32px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border-radius: 6px;
+      line-height: 1;
       flex-shrink: 0;
     }
 
-    select, button {
+    .pt-mva {
+      background: var(--good-bg);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .pt-away {
+      background: var(--warn-bg);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .pt-minus {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .pt-timeout {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    button {
       font: inherit;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       cursor: pointer;
     }
@@ -113,77 +252,76 @@
       transform: scale(0.97);
     }
 
-    select {
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 4px 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
     .btn {
       background: var(--surface-2);
       color: var(--text);
-      padding: 4px 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      padding: 7px 10px;
+      min-height: 36px;
+      font-size: 0.82rem;
+      font-weight: 700;
       white-space: nowrap;
     }
 
+    .btn-good {
+      background: var(--good-bg);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
     .btn-accent {
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(56, 189, 248, 0.18);
       color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
     .btn-danger {
       background: var(--bad-bg);
       color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.4);
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
     .main-grid {
       display: grid;
-      grid-template-columns: 1.32fr 1fr;
-      gap: 6px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
       align-items: start;
     }
 
     .skills-4col {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 8px;
     }
 
     .group {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 5px;
+      border-radius: 8px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .group-title {
-      margin: 0;
-      font-size: 0.68rem;
+      margin: 0 0 2px 0;
+      font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       color: var(--accent);
       text-align: center;
     }
 
     .stat-btn {
       width: 100%;
-      min-height: 36px;
-      padding: 4px 7px;
+      min-height: 48px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      font-size: 0.78rem;
+      gap: 6px;
+      font-size: 0.92rem;
       font-weight: 700;
       text-align: left;
     }
@@ -194,65 +332,68 @@
 
     .stat-btn .cnt {
       font-variant-numeric: tabular-nums;
-      font-size: 0.76rem;
-      padding: 1px 6px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(0, 0, 0, 0.32);
       flex-shrink: 0;
     }
 
     .s-good {
       background: var(--good-bg);
       color: #86efac;
-      border-color: rgba(34, 197, 94, 0.4);
+      border-color: rgba(34, 197, 94, 0.45);
     }
 
     .s-pass2 {
       background: var(--pass2-bg);
       color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.4);
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
     .s-warn {
       background: var(--warn-bg);
       color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.4);
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .s-bad {
       background: var(--bad-bg);
       color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.4);
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
     .s-neutral {
       background: var(--neutral-bg);
       color: #e2e8f0;
-      border-color: rgba(148, 163, 184, 0.35);
+      border-color: rgba(148, 163, 184, 0.38);
     }
 
     .right-col {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
     }
 
     .kpi-4col {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
 
     .kpi {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 5px 6px;
+      border-radius: 8px;
+      padding: 9px 11px;
     }
 
     .kpi-lbl {
-      font-size: 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.03em;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -260,14 +401,14 @@
     }
 
     .kpi-val {
-      font-size: 1.08rem;
+      font-size: 1.45rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      margin: 1px 0;
+      margin: 2px 0;
     }
 
     .kpi-sub {
-      font-size: 0.65rem;
+      font-size: 0.78rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -276,58 +417,83 @@
 
     .tabs {
       display: flex;
-      gap: 4px;
-      margin-bottom: 5px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 4px 6px;
-      font-size: 0.72rem;
+      padding: 7px 10px;
+      min-height: 36px;
+      font-size: 0.84rem;
       font-weight: 700;
       background: var(--surface-2);
       color: var(--muted);
     }
 
     .tab-btn.active {
-      background: rgba(56, 189, 248, 0.18);
+      background: rgba(56, 189, 248, 0.2);
       color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.5);
+      border-color: rgba(56, 189, 248, 0.55);
     }
 
     .panel-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 6px;
-      max-height: 138px;
+      border-radius: 8px;
+      padding: 9px 11px;
+      max-height: 240px;
       overflow-y: auto;
-      font-size: 0.74rem;
+      font-size: 0.86rem;
     }
 
     .mini-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 4px 8px;
+      gap: 6px 14px;
     }
 
     .mini-row {
       display: flex;
       justify-content: space-between;
-      padding: 2px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .mini-row strong {
       font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
     }
 
     .log-row {
       display: flex;
       justify-content: space-between;
-      gap: 6px;
-      padding: 3px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      align-items: baseline;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .log-row.marker-row {
+      background: rgba(34, 197, 94, 0.08);
+      padding-left: 6px;
+      padding-right: 6px;
+      border-radius: 6px;
+    }
+
+    .log-row.score-row {
+      background: rgba(56, 189, 248, 0.06);
+      padding-left: 6px;
+      padding-right: 6px;
+      border-radius: 6px;
+    }
+
+    .log-row.timeout-row {
+      background: rgba(245, 158, 11, 0.08);
+      padding-left: 6px;
+      padding-right: 6px;
+      border-radius: 6px;
     }
 
     .log-row:last-child, .mini-row:last-child {
@@ -336,26 +502,37 @@
 
     .export-bar {
       display: flex;
-      gap: 5px;
-      margin-top: 6px;
+      gap: 8px;
+      margin-top: 9px;
     }
 
     .export-bar .btn {
       flex: 1;
       text-align: center;
-      padding: 4px 6px;
-      font-size: 0.72rem;
+      padding: 8px 12px;
+      min-height: 40px;
+      font-size: 0.86rem;
+    }
+
+    .err-banner {
+      display: none;
+      background: var(--bad-bg);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
     }
 
     .toast {
       position: fixed;
-      bottom: max(10px, env(safe-area-inset-bottom));
-      right: max(12px, env(safe-area-inset-right));
+      bottom: max(14px, env(safe-area-inset-bottom));
+      right: max(16px, env(safe-area-inset-right));
       background: var(--accent);
       color: #04101e;
       font-weight: 800;
-      font-size: 0.78rem;
-      padding: 6px 10px;
+      font-size: 0.86rem;
+      padding: 8px 14px;
       border-radius: 8px;
       opacity: 0;
       pointer-events: none;
@@ -367,11 +544,82 @@
       opacity: 1;
     }
 
-    @media (max-width: 720px) and (orientation: portrait) {
+    .copy-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .copy-modal-backdrop.open {
+      display: flex;
+    }
+
+    .copy-modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .copy-modal-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .copy-modal-help {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .copy-modal-area {
+      width: 100%;
+      min-height: 170px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      resize: vertical;
+    }
+
+    .copy-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .player-col {
+        flex: 1 1 100%;
+        max-width: none;
+      }
       .main-grid {
         grid-template-columns: 1fr;
       }
       .skills-4col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kpi-4col {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-4col {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -379,79 +627,153 @@
 </head>
 <body>
   <div class="app">
+    <div id="errBanner" class="err-banner"></div>
+
     <div class="card topbar">
-      <div class="player-wrap">
-        <span class="badge">#6</span>
-        <input id="playerLabelInput" class="player-input" type="text" value="#6 Olivia Sanchez" aria-label="Tracked Player" />
+      <div class="player-col">
+        <div class="player-wrap">
+          <span class="badge">#6</span>
+          <input id="playerLabelInput" class="player-input" type="text" value="#6 Olivia Sanchez" aria-label="Tracked Player" />
+        </div>
+        <div class="toolbar">
+          <button id="startSetBtn" class="btn btn-good" type="button" title="Log active set start timestamp to sync with video recording">Start Set</button>
+          <button id="undoBtn" class="btn btn-accent" type="button">Undo</button>
+          <button id="resetBtn" class="btn btn-danger" type="button">Reset</button>
+        </div>
       </div>
-      <div class="toolbar">
-        <select id="sessionTagSelect" aria-label="Set or Segment">
-          <option value="Set 1">Set 1</option>
-          <option value="Set 2">Set 2</option>
-          <option value="Set 3">Set 3</option>
-          <option value="Practice">Practice</option>
-        </select>
-        <button id="undoBtn" class="btn btn-accent" type="button">Undo</button>
-        <button id="resetBtn" class="btn btn-danger" type="button">Reset</button>
+
+      <div class="sets-bar" aria-label="3 Set Scores">
+        <div class="set-box active-set" id="setBox-1">
+          <button class="set-select-btn" data-set="1" type="button" title="Tap to set S1 active for auto-points">S1 ●</button>
+          <div class="set-inputs">
+            <span class="side-score">
+              <span title="MVA Set 1">M</span>
+              <input id="s1Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 1 MVA" />
+              <span class="step-group">
+                <button class="pt-btn pt-mva" data-score="s1Mva" data-delta="1" data-set-num="1" type="button" aria-label="Add point Set 1 MVA">+1</button>
+                <button class="pt-btn pt-minus" data-score="s1Mva" data-delta="-1" data-set-num="1" type="button" aria-label="Subtract point Set 1 MVA">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="1" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 1 MVA">T</button>
+              </span>
+            </span>
+            <span class="side-score">
+              <span title="Away Set 1">A</span>
+              <input id="s1Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 1 Away" />
+              <span class="step-group">
+                <button class="pt-btn pt-away" data-score="s1Away" data-delta="1" data-set-num="1" type="button" aria-label="Add point Set 1 Away">+1</button>
+                <button class="pt-btn pt-minus" data-score="s1Away" data-delta="-1" data-set-num="1" type="button" aria-label="Subtract point Set 1 Away">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="1" type="button" title="Log Timeout for Away" aria-label="Timeout Set 1 Away">T</button>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div class="set-box" id="setBox-2">
+          <button class="set-select-btn" data-set="2" type="button" title="Tap to set S2 active for auto-points">S2</button>
+          <div class="set-inputs">
+            <span class="side-score">
+              <span title="MVA Set 2">M</span>
+              <input id="s2Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 2 MVA" />
+              <span class="step-group">
+                <button class="pt-btn pt-mva" data-score="s2Mva" data-delta="1" data-set-num="2" type="button" aria-label="Add point Set 2 MVA">+1</button>
+                <button class="pt-btn pt-minus" data-score="s2Mva" data-delta="-1" data-set-num="2" type="button" aria-label="Subtract point Set 2 MVA">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="2" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 2 MVA">T</button>
+              </span>
+            </span>
+            <span class="side-score">
+              <span title="Away Set 2">A</span>
+              <input id="s2Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 2 Away" />
+              <span class="step-group">
+                <button class="pt-btn pt-away" data-score="s2Away" data-delta="1" data-set-num="2" type="button" aria-label="Add point Set 2 Away">+1</button>
+                <button class="pt-btn pt-minus" data-score="s2Away" data-delta="-1" data-set-num="2" type="button" aria-label="Subtract point Set 2 Away">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="2" type="button" title="Log Timeout for Away" aria-label="Timeout Set 2 Away">T</button>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div class="set-box" id="setBox-3">
+          <button class="set-select-btn" data-set="3" type="button" title="Tap to set S3 active for auto-points">S3</button>
+          <div class="set-inputs">
+            <span class="side-score">
+              <span title="MVA Set 3">M</span>
+              <input id="s3Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 3 MVA" />
+              <span class="step-group">
+                <button class="pt-btn pt-mva" data-score="s3Mva" data-delta="1" data-set-num="3" type="button" aria-label="Add point Set 3 MVA">+1</button>
+                <button class="pt-btn pt-minus" data-score="s3Mva" data-delta="-1" data-set-num="3" type="button" aria-label="Subtract point Set 3 MVA">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="3" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 3 MVA">T</button>
+              </span>
+            </span>
+            <span class="side-score">
+              <span title="Away Set 3">A</span>
+              <input id="s3Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 3 Away" />
+              <span class="step-group">
+                <button class="pt-btn pt-away" data-score="s3Away" data-delta="1" data-set-num="3" type="button" aria-label="Add point Set 3 Away">+1</button>
+                <button class="pt-btn pt-minus" data-score="s3Away" data-delta="-1" data-set-num="3" type="button" aria-label="Subtract point Set 3 Away">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="3" type="button" title="Log Timeout for Away" aria-label="Timeout Set 3 Away">T</button>
+              </span>
+            </span>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="main-grid">
       <div class="card skills-4col">
         <div class="group">
-          <h3 class="group-title">Attack</h3>
-          <button class="stat-btn s-good" data-action="kill" type="button">
-            <span class="lbl">Kill</span><span class="cnt" id="cnt-kill">0</span>
-          </button>
-          <button class="stat-btn s-neutral" data-action="inPlayAttack" type="button">
-            <span class="lbl">Attempt</span><span class="cnt" id="cnt-inPlayAttack">0</span>
-          </button>
-          <button class="stat-btn s-bad" data-action="attackError" type="button">
-            <span class="lbl">Att Err</span><span class="cnt" id="cnt-attackError">0</span>
-          </button>
-        </div>
-
-        <div class="group">
-          <h3 class="group-title">Pass (0–3)</h3>
-          <button class="stat-btn s-good" data-action="pass3" type="button">
-            <span class="lbl">Pass 3</span><span class="cnt" id="cnt-pass3">0</span>
-          </button>
-          <button class="stat-btn s-pass2" data-action="pass2" type="button">
-            <span class="lbl">Pass 2</span><span class="cnt" id="cnt-pass2">0</span>
-          </button>
-          <button class="stat-btn s-warn" data-action="pass1" type="button">
-            <span class="lbl">Pass 1</span><span class="cnt" id="cnt-pass1">0</span>
-          </button>
-          <button class="stat-btn s-bad" data-action="pass0" type="button">
-            <span class="lbl">Pass 0</span><span class="cnt" id="cnt-pass0">0</span>
-          </button>
-        </div>
-
-        <div class="group">
           <h3 class="group-title">Serve</h3>
-          <button class="stat-btn s-good" data-action="ace" type="button">
+          <button class="stat-btn s-good" data-action="ace" type="button" title="Ace (+1 MVA active set)">
             <span class="lbl">Ace</span><span class="cnt" id="cnt-ace">0</span>
           </button>
           <button class="stat-btn s-neutral" data-action="inPlayServe" type="button">
             <span class="lbl">Srv In</span><span class="cnt" id="cnt-inPlayServe">0</span>
           </button>
-          <button class="stat-btn s-bad" data-action="serveError" type="button">
+          <button class="stat-btn s-bad" data-action="serveError" type="button" title="Service Error (+1 Away active set)">
             <span class="lbl">Srv Err</span><span class="cnt" id="cnt-serveError">0</span>
           </button>
         </div>
 
         <div class="group">
+          <h3 class="group-title">Serve/Receive</h3>
+          <button class="stat-btn s-good" data-action="pass3" type="button" title="In-system pass right to target">
+            <span class="lbl">Perfect</span><span class="cnt" id="cnt-pass3">0</span>
+          </button>
+          <button class="stat-btn s-pass2" data-action="pass2" type="button" title="Playable pass with setter options">
+            <span class="lbl">Good</span><span class="cnt" id="cnt-pass2">0</span>
+          </button>
+          <button class="stat-btn s-warn" data-action="pass1" type="button" title="Off-target / out-of-system scramble">
+            <span class="lbl">Off-Tgt</span><span class="cnt" id="cnt-pass1">0</span>
+          </button>
+          <button class="stat-btn s-bad" data-action="pass0" type="button" title="Reception error / shank (+1 Away active set)">
+            <span class="lbl">Rec Err</span><span class="cnt" id="cnt-pass0">0</span>
+          </button>
+        </div>
+
+        <div class="group">
+          <h3 class="group-title">Attack</h3>
+          <button class="stat-btn s-good" data-action="kill" type="button" title="Kill (+1 MVA active set)">
+            <span class="lbl">Kill</span><span class="cnt" id="cnt-kill">0</span>
+          </button>
+          <button class="stat-btn s-neutral" data-action="inPlayAttack" type="button">
+            <span class="lbl">Attempt</span><span class="cnt" id="cnt-inPlayAttack">0</span>
+          </button>
+          <button class="stat-btn s-good" data-action="blockKill" type="button" title="Blk Kill: Stuff block winning the point outright (+1 Net point and +1 MVA score in the active set)">
+            <span class="lbl">Blk Kill</span><span class="cnt" id="cnt-blockKill">0</span>
+          </button>
+          <button class="stat-btn s-bad" data-action="attackError" type="button" title="Attack Error (+1 Away active set)">
+            <span class="lbl">Att Err</span><span class="cnt" id="cnt-attackError">0</span>
+          </button>
+        </div>
+
+        <div class="group">
           <h3 class="group-title">Def / Set / Net</h3>
-          <button class="stat-btn s-good" data-action="dig" type="button">
+          <button class="stat-btn s-good" data-action="dig" type="button" title="Dig: Defensive save/pass on an opponent's in-play attack or hit during a rally (not a serve or free ball; no auto score change)">
             <span class="lbl">Dig</span><span class="cnt" id="cnt-dig">0</span>
           </button>
-          <button class="stat-btn s-good" data-action="assist" type="button">
+          <button class="stat-btn s-good" data-action="assist" type="button" title="Assist: Setting or directing a ball that results in a teammate's attack kill (no auto score change)">
             <span class="lbl">Assist</span><span class="cnt" id="cnt-assist">0</span>
           </button>
-          <button class="stat-btn s-good" data-action="blockPoint" type="button">
-            <span class="lbl">Block</span><span class="cnt" id="cnt-blockPoint">0</span>
+          <button class="stat-btn s-pass2" data-action="blockTouch" type="button" title="Blk Tch: Soft block or net touch slowing/deflecting a hit while the rally continues (no auto score change)">
+            <span class="lbl">Blk Tch</span><span class="cnt" id="cnt-blockTouch">0</span>
           </button>
-          <button class="stat-btn s-bad" data-action="otherError" type="button">
+          <button class="stat-btn s-bad" data-action="otherError" type="button" title="BH/Net Err: Ball-handling fault (double/lift/throw) or net violation (+1 error and +1 Away score in the active set)">
             <span class="lbl">BH/Net Err</span><span class="cnt" id="cnt-otherError">0</span>
           </button>
         </div>
@@ -468,10 +790,21 @@
           <div id="tabPanel" class="panel-box"></div>
           <div class="export-bar">
             <button id="copySummaryBtn" class="btn" type="button">Copy Summary</button>
-            <button id="exportJsonBtn" class="btn" type="button">JSON</button>
-            <button id="exportCsvBtn" class="btn" type="button">CSV</button>
+            <button id="copyLogBtn" class="btn" type="button">Copy Play Log</button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="copyModalBackdrop" class="copy-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+    <div class="copy-modal">
+      <div id="copyModalTitle" class="copy-modal-title">Text Selected for Copy</div>
+      <div class="copy-modal-help">Auto-copy isn't available here—tap the selected text and choose <strong>Copy</strong>.</div>
+      <textarea id="copyModalArea" class="copy-modal-area" readonly></textarea>
+      <div class="copy-modal-actions">
+        <button id="copyModalReselectBtn" class="btn btn-accent" type="button">Select All</button>
+        <button id="copyModalCloseBtn" class="btn" type="button">Done</button>
       </div>
     </div>
   </div>
@@ -479,6 +812,541 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "olivia_sanchez_vb_16pro_v1";
+    (function () {
+      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v22";
 
-    const ACTIONS = {
+      const ACTIONS = {
+        ace: "Ace",
+        inPlayServe: "Srv In",
+        serveError: "Srv Err",
+        pass3: "Perfect",
+        pass2: "Good",
+        pass1: "Off-Tgt",
+        pass0: "Rec Err",
+        kill: "Kill",
+        inPlayAttack: "Attempt",
+        attackError: "Att Err",
+        dig: "Dig",
+        assist: "Assist",
+        blockKill: "Blk Kill",
+        blockTouch: "Blk Tch",
+        otherError: "BH/Net Err"
+      };
+
+      const AUTO_MVA_POINT_ACTIONS = new Set(["kill", "ace", "blockKill"]);
+      const AUTO_AWAY_POINT_ACTIONS = new Set(["serveError", "pass0", "attackError", "otherError"]);
+      const SET_FIELDS = ["s1Mva", "s1Away", "s2Mva", "s2Away", "s3Mva", "s3Away"];
+
+      function showError(err) {
+        const el = document.getElementById("errBanner");
+        if (el) {
+          el.style.display = "block";
+          el.textContent = "Tracker error: " + (err && err.message ? err.message : String(err));
+        }
+      }
+
+      function formatTimeHMS(dateObj) {
+        const d = dateObj instanceof Date ? dateObj : new Date();
+        return d.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      }
+
+      function sanitizeScore(val) {
+        const n = parseInt(val, 10);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+      }
+
+      function sanitizeSetNum(val) {
+        const n = parseInt(val, 10);
+        return n === 2 || n === 3 ? n : 1;
+      }
+
+      function parseScoreField(field) {
+        const m = /^s([123])(Mva|Away)$/.exec(field);
+        if (!m) return null;
+        return {
+          setNum: parseInt(m[1], 10),
+          side: m[2] === "Mva" ? "MVA" : "Away"
+        };
+      }
+
+      function defaultCounts() {
+        const obj = {};
+        Object.keys(ACTIONS).forEach(function (k) { obj[k] = 0; });
+        return obj;
+      }
+
+      function defaultSets() {
+        return { s1Mva: 0, s1Away: 0, s2Mva: 0, s2Away: 0, s3Mva: 0, s3Away: 0 };
+      }
+
+      function defaultState() {
+        return {
+          playerLabel: "#6 Olivia Sanchez",
+          activeSet: 1,
+          sets: defaultSets(),
+          activeTab: "stats",
+          counts: defaultCounts(),
+          history: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const p = JSON.parse(raw);
+          if (!p || typeof p !== "object") return defaultState();
+          const cleanSets = defaultSets();
+          SET_FIELDS.forEach(function (f) {
+            cleanSets[f] = sanitizeScore(p.sets && p.sets[f]);
+          });
+          const cleanCounts = defaultCounts();
+          if (p.counts && typeof p.counts === "object") {
+            Object.keys(ACTIONS).forEach(function (k) {
+              cleanCounts[k] = sanitizeScore(p.counts[k]);
+            });
+          }
+          return {
+            playerLabel: typeof p.playerLabel === "string" && p.playerLabel.trim() ? p.playerLabel : "#6 Olivia Sanchez",
+            activeSet: sanitizeSetNum(p.activeSet),
+            sets: cleanSets,
+            activeTab: p.activeTab === "log" ? "log" : "stats",
+            counts: cleanCounts,
+            history: Array.isArray(p.history) ? p.history : []
+          };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { el.classList.remove("show"); }, 1500);
+      }
+
+      function pct(n, d) {
+        return d ? ((n / d) * 100).toFixed(1) + "%" : "0.0%";
+      }
+
+      function hitEff(k, e, att) {
+        if (!att) return ".000";
+        const v = (k - e) / att;
+        return (v < 0 ? "-" : "") + Math.abs(v).toFixed(3).replace(/^0/, "");
+      }
+
+      function avg(sum, n) {
+        return n ? (sum / n).toFixed(2) : "0.00";
+      }
+
+      function metrics(c) {
+        const att = c.kill + c.inPlayAttack + c.attackError;
+        const passes = c.pass3 + c.pass2 + c.pass1 + c.pass0;
+        const passPts = 3 * c.pass3 + 2 * c.pass2 + c.pass1;
+        const serves = c.ace + c.inPlayServe + c.serveError;
+        const pts = c.kill + c.ace + c.blockKill;
+        const errs = c.attackError + c.serveError + c.pass0 + c.otherError;
+        return {
+          att: att,
+          hitPct: hitEff(c.kill, c.attackError, att),
+          killPct: pct(c.kill, att),
+          passes: passes,
+          passRating: avg(passPts, passes),
+          inSysPct: pct(c.pass3 + c.pass2, passes),
+          serves: serves,
+          srvEff: hitEff(c.ace, c.serveError, serves),
+          srvInPct: pct(c.ace + c.inPlayServe, serves),
+          pts: pts,
+          errs: errs,
+          net: pts - errs
+        };
+      }
+
+      function setsLine(s) {
+        return "S1 MVA " + s.s1Mva + "-" + s.s1Away + " | S2 MVA " + s.s2Mva + "-" + s.s2Away + " | S3 MVA " + s.s3Mva + "-" + s.s3Away;
+      }
+
+      function setActiveSet(num) {
+        state.activeSet = sanitizeSetNum(num);
+        saveState();
+        render();
+      }
+
+      function appendScoreLog(field, prevVal, nextVal, setNumOverride) {
+        const info = parseScoreField(field);
+        if (!info) return;
+        const setNum = setNumOverride ? sanitizeSetNum(setNumOverride) : info.setNum;
+        const diff = nextVal - prevVal;
+        let actionDesc;
+        if (diff > 0) {
+          actionDesc = info.side + " +" + diff + " (" + prevVal + " -> " + nextVal + ")";
+        } else if (diff < 0) {
+          actionDesc = info.side + " " + diff + " (" + prevVal + " -> " + nextVal + ")";
+        } else {
+          actionDesc = info.side + " = " + nextVal;
+        }
+        const s = state.sets;
+        state.history.unshift({
+          key: "manualScore",
+          isScoreEntry: true,
+          scoreField: field,
+          prevScoreVal: prevVal,
+          label: "Manual Score: " + actionDesc,
+          setTag: "S" + setNum,
+          autoScoreField: null,
+          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
+          time: formatTimeHMS(new Date())
+        });
+      }
+
+      function logTimeout(teamName, setNumOverride) {
+        const cleanTeam = teamName === "Away" ? "Away" : "MVA";
+        const setNum = setNumOverride ? sanitizeSetNum(setNumOverride) : state.activeSet;
+        if (setNumOverride) state.activeSet = setNum;
+        const s = state.sets;
+        const nowTime = formatTimeHMS(new Date());
+        state.history.unshift({
+          key: "timeout",
+          isTimeout: true,
+          label: "Timeout — " + cleanTeam,
+          setTag: "S" + setNum,
+          autoScoreField: null,
+          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
+          time: nowTime
+        });
+        saveState();
+        render();
+        toast("Timeout logged for " + cleanTeam);
+      }
+
+      function logStartSet() {
+        const s = state.sets;
+        const nowTime = formatTimeHMS(new Date());
+        const setNum = state.activeSet;
+        state.history.unshift({
+          key: "setStart",
+          isMarker: true,
+          label: "Start Set " + setNum + " (Rec Sync)",
+          setTag: "S" + setNum,
+          autoScoreField: null,
+          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
+          time: nowTime
+        });
+        saveState();
+        render();
+        toast("Start Set " + setNum + " logged @ " + nowTime);
+      }
+
+      function logAction(key) {
+        if (!ACTIONS[key]) return;
+        state.counts[key] += 1;
+
+        let autoScoreField = null;
+        if (AUTO_MVA_POINT_ACTIONS.has(key)) {
+          autoScoreField = "s" + state.activeSet + "Mva";
+          state.sets[autoScoreField] = sanitizeScore(state.sets[autoScoreField]) + 1;
+        } else if (AUTO_AWAY_POINT_ACTIONS.has(key)) {
+          autoScoreField = "s" + state.activeSet + "Away";
+          state.sets[autoScoreField] = sanitizeScore(state.sets[autoScoreField]) + 1;
+        }
+
+        const s = state.sets;
+        state.history.unshift({
+          key: key,
+          label: ACTIONS[key],
+          setTag: "S" + state.activeSet,
+          autoScoreField: autoScoreField,
+          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
+          time: formatTimeHMS(new Date())
+        });
+        saveState();
+        render();
+      }
+
+      function stepScorePoint(field, delta, setNum) {
+        if (SET_FIELDS.indexOf(field) === -1) return;
+        if (setNum) state.activeSet = sanitizeSetNum(setNum);
+        const prevVal = sanitizeScore(state.sets[field]);
+        const nextVal = Math.max(0, prevVal + (parseInt(delta, 10) || 0));
+        state.sets[field] = nextVal;
+        appendScoreLog(field, prevVal, nextVal, setNum);
+        saveState();
+        render();
+      }
+
+      function handleDirectScoreChange(field, rawValue) {
+        if (SET_FIELDS.indexOf(field) === -1) return;
+        const prevVal = sanitizeScore(state.sets[field]);
+        const nextVal = sanitizeScore(rawValue);
+        if (nextVal === prevVal) return;
+        state.sets[field] = nextVal;
+        appendScoreLog(field, prevVal, nextVal);
+        saveState();
+        render();
+      }
+
+      function undoLast() {
+        const last = state.history.shift();
+        if (!last) return toast("Nothing to undo");
+        if (last.isScoreEntry && last.scoreField && typeof last.prevScoreVal === "number") {
+          state.sets[last.scoreField] = sanitizeScore(last.prevScoreVal);
+        } else if (!last.isMarker && !last.isTimeout && state.counts[last.key] > 0) {
+          state.counts[last.key] -= 1;
+        }
+        if (last.autoScoreField && state.sets[last.autoScoreField] > 0) {
+          state.sets[last.autoScoreField] -= 1;
+        }
+        saveState();
+        render();
+        toast("Undid " + last.label);
+      }
+
+      function resetSession() {
+        if (!confirm("Reset all stats and 3 set scores for " + state.playerLabel + "?")) return;
+        const keepLabel = state.playerLabel;
+        state = defaultState();
+        state.playerLabel = keepLabel;
+        saveState();
+        render();
+        toast("Reset");
+      }
+
+      function summaryText() {
+        const c = state.counts;
+        const m = metrics(c);
+        return [
+          state.playerLabel + " | " + setsLine(state.sets),
+          "Srv Eff: " + m.srvEff + " | In%: " + m.srvInPct + " (Ace:" + c.ace + " In:" + c.inPlayServe + " SE:" + c.serveError + ")",
+          "Pass: " + m.passRating + " | In-Sys%: " + m.inSysPct + " (Perf:" + c.pass3 + " Good:" + c.pass2 + " Off:" + c.pass1 + " Err:" + c.pass0 + ")",
+          "Hit Eff: " + m.hitPct + " | Kill%: " + m.killPct + " (K:" + c.kill + " Att:" + m.att + " BlkK:" + c.blockKill + " AE:" + c.attackError + ")",
+          "Dig:" + c.dig + " Ast:" + c.assist + " BlkT:" + c.blockTouch + " Err:" + c.otherError + " | Net:" + (m.net >= 0 ? "+" + m.net : m.net)
+        ].join("\n");
+      }
+
+      function playLogText() {
+        const header = state.playerLabel + " — Play Log (" + setsLine(state.sets) + ")";
+        if (!state.history.length) {
+          return header + "\nNo plays logged yet.";
+        }
+        const lines = state.history.slice().reverse().map(function (h, idx) {
+          const tagPart = h.setTag ? " · " + h.setTag : "";
+          const snapPart = h.setsSnap ? " (" + h.setsSnap + tagPart + ")" : (tagPart ? " (" + tagPart.slice(3) + ")" : "");
+          const timePart = h.time ? " @ " + h.time : "";
+          return (idx + 1) + ". " + h.label + snapPart + timePart;
+        });
+        return [header].concat(lines).join("\n");
+      }
+
+      function execCommandCopy(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "0";
+          ta.style.width = "2em";
+          ta.style.height = "2em";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return Boolean(ok);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function openCopyModal(text, titleText) {
+        const backdrop = document.getElementById("copyModalBackdrop");
+        const titleEl = document.getElementById("copyModalTitle");
+        const area = document.getElementById("copyModalArea");
+        if (!backdrop || !area) {
+          toast("Copy unavailable");
+          return;
+        }
+        if (titleEl && titleText) titleEl.textContent = titleText;
+        area.value = text;
+        backdrop.classList.add("open");
+        area.focus();
+        area.select();
+        try {
+          area.setSelectionRange(0, text.length);
+        } catch (e) {}
+      }
+
+      function closeCopyModal() {
+        const backdrop = document.getElementById("copyModalBackdrop");
+        if (backdrop) backdrop.classList.remove("open");
+      }
+
+      function copyToClipboard(text, successMsg, modalTitle) {
+        if (execCommandCopy(text)) {
+          toast(successMsg || "Copied");
+          return;
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            toast(successMsg || "Copied");
+          }).catch(function () {
+            openCopyModal(text, modalTitle);
+          });
+          return;
+        }
+        openCopyModal(text, modalTitle);
+      }
+
+      function render() {
+        document.getElementById("playerLabelInput").value = state.playerLabel;
+        SET_FIELDS.forEach(function (f) {
+          document.getElementById(f).value = state.sets[f];
+        });
+
+        [1, 2, 3].forEach(function (n) {
+          const box = document.getElementById("setBox-" + n);
+          const btn = box.querySelector(".set-select-btn");
+          const isActive = state.activeSet === n;
+          box.classList.toggle("active-set", isActive);
+          btn.textContent = isActive ? "S" + n + " ●" : "S" + n;
+        });
+
+        Object.keys(state.counts).forEach(function (k) {
+          const el = document.getElementById("cnt-" + k);
+          if (el) el.textContent = state.counts[k];
+        });
+
+        const c = state.counts;
+        const m = metrics(c);
+        const netStr = m.net >= 0 ? "+" + m.net : String(m.net);
+
+        document.getElementById("kpiRow").innerHTML =
+          '<div class="kpi"><div class="kpi-lbl">Srv Eff</div><div class="kpi-val">' + m.srvEff + '</div><div class="kpi-sub">In ' + m.srvInPct + ' (' + m.serves + ')</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">Pass Rtg</div><div class="kpi-val">' + m.passRating + '</div><div class="kpi-sub">InSys ' + m.inSysPct + ' (' + m.passes + ')</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">Hit Eff</div><div class="kpi-val">' + m.hitPct + '</div><div class="kpi-sub">K% ' + m.killPct + ' (' + m.att + ')</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">Net Pts</div><div class="kpi-val">' + netStr + '</div><div class="kpi-sub">' + m.pts + 'P / ' + m.errs + 'E</div></div>';
+
+        const isLog = state.activeTab === "log";
+        document.getElementById("tabStatsBtn").classList.toggle("active", !isLog);
+        document.getElementById("tabLogBtn").classList.toggle("active", isLog);
+
+        const panel = document.getElementById("tabPanel");
+        if (!isLog) {
+          panel.innerHTML =
+            '<div class="mini-grid">' +
+              '<div>' +
+                '<div class="mini-row"><span>Aces / Srv Err</span><strong>' + c.ace + ' / ' + c.serveError + '</strong></div>' +
+                '<div class="mini-row"><span>Srv In</span><strong>' + c.inPlayServe + '</strong></div>' +
+                '<div class="mini-row"><span>Perf / Good</span><strong>' + c.pass3 + ' / ' + c.pass2 + '</strong></div>' +
+                '<div class="mini-row"><span>Off-Tgt / Rec Err</span><strong>' + c.pass1 + ' / ' + c.pass0 + '</strong></div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="mini-row"><span>Kills / Att</span><strong>' + c.kill + ' / ' + m.att + '</strong></div>' +
+                '<div class="mini-row"><span>Attempt / Blk Kill</span><strong>' + c.inPlayAttack + ' / ' + c.blockKill + '</strong></div>' +
+                '<div class="mini-row"><span>Att Err / Blk Tch</span><strong>' + c.attackError + ' / ' + c.blockTouch + '</strong></div>' +
+                '<div class="mini-row"><span>Dig / Assist</span><strong>' + c.dig + ' / ' + c.assist + '</strong></div>' +
+                '<div class="mini-row"><span>BH/Net Err</span><strong>' + c.otherError + '</strong></div>' +
+              '</div>' +
+            '</div>';
+        } else {
+          panel.innerHTML = state.history.length
+            ? state.history.map(function (h) {
+                const tagPart = h.setTag ? " · " + h.setTag : "";
+                const markerClass = h.isMarker
+                  ? " marker-row"
+                  : (h.isScoreEntry ? " score-row" : (h.isTimeout ? " timeout-row" : ""));
+                const labelStyle = h.isMarker
+                  ? ' style="color:#86efac"'
+                  : (h.isScoreEntry ? ' style="color:#7dd3fc"' : (h.isTimeout ? ' style="color:#fcd34d"' : ""));
+                return '<div class="log-row' + markerClass + '"><span><strong' + labelStyle + '>' + h.label + '</strong> <span style="color:var(--muted)">(' + (h.setsSnap || "") + tagPart + ')</span></span><span style="color:var(--muted)">' + h.time + '</span></div>';
+              }).join("")
+            : '<div style="color:var(--muted)">No plays logged yet.</div>';
+        }
+      }
+
+      try {
+        document.querySelectorAll(".stat-btn[data-action]").forEach(function (b) {
+          b.addEventListener("click", function () { logAction(b.dataset.action); });
+        });
+        document.querySelectorAll(".set-select-btn[data-set]").forEach(function (b) {
+          b.addEventListener("click", function () { setActiveSet(b.dataset.set); });
+        });
+        document.querySelectorAll(".pt-btn[data-score]").forEach(function (b) {
+          b.addEventListener("click", function () { stepScorePoint(b.dataset.score, b.dataset.delta, b.dataset.setNum); });
+        });
+        document.querySelectorAll(".pt-timeout[data-timeout-team]").forEach(function (b) {
+          b.addEventListener("click", function () { logTimeout(b.dataset.timeoutTeam, b.dataset.setNum); });
+        });
+        document.getElementById("playerLabelInput").addEventListener("input", function (e) {
+          state.playerLabel = e.target.value.trim() || "#6 Olivia Sanchez";
+          saveState();
+        });
+        SET_FIELDS.forEach(function (f) {
+          document.getElementById(f).addEventListener("change", function (e) {
+            handleDirectScoreChange(f, e.target.value);
+          });
+        });
+        document.getElementById("tabStatsBtn").addEventListener("click", function () {
+          state.activeTab = "stats";
+          saveState();
+          render();
+        });
+        document.getElementById("tabLogBtn").addEventListener("click", function () {
+          state.activeTab = "log";
+          saveState();
+          render();
+        });
+        document.getElementById("startSetBtn").addEventListener("click", logStartSet);
+        document.getElementById("undoBtn").addEventListener("click", undoLast);
+        document.getElementById("resetBtn").addEventListener("click", resetSession);
+
+        document.getElementById("copySummaryBtn").addEventListener("click", function () {
+          copyToClipboard(summaryText(), "Summary copied", "Summary Ready to Copy");
+        });
+
+        document.getElementById("copyLogBtn").addEventListener("click", function () {
+          copyToClipboard(playLogText(), "Play log copied", "Play Log Ready to Copy");
+        });
+
+        document.getElementById("copyModalReselectBtn").addEventListener("click", function () {
+          const area = document.getElementById("copyModalArea");
+          if (area) {
+            area.focus();
+            area.select();
+            try {
+              area.setSelectionRange(0, area.value.length);
+            } catch (e) {}
+          }
+        });
+
+        document.getElementById("copyModalCloseBtn").addEventListener("click", closeCopyModal);
+        document.getElementById("copyModalBackdrop").addEventListener("click", function (e) {
+          if (e.target.id === "copyModalBackdrop") closeCopyModal();
+        });
+
+        render();
+      } catch (err) {
+        showError(err);
+      }
+    })();
+  </script>
+</body>
+</html>
