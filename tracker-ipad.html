@@ -116,13 +116,17 @@
       text-align: center;
     }
 
-    .sets-bar {
-      display: flex;
-      align-items: stretch;
+    .top-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       flex: 1 1 580px;
-      justify-content: center;
-      flex-wrap: wrap;
+    }
+
+    .sets-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .set-box {
@@ -132,9 +136,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 8px;
-      flex: 1 1 210px;
-      min-width: 210px;
+      padding: 8px 10px;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -148,8 +150,8 @@
       width: 100%;
       background: rgba(15, 23, 42, 0.45);
       border: 1px solid rgba(148, 163, 184, 0.22);
-      padding: 4px 8px;
-      font-size: 0.8rem;
+      padding: 5px 10px;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--muted);
       text-align: center;
@@ -167,8 +169,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      font-size: 0.78rem;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--muted);
     }
@@ -176,18 +179,23 @@
     .side-score {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
+    }
+
+    .side-lbl {
+      min-width: 14px;
+      color: var(--text);
     }
 
     .set-num {
-      width: 36px;
-      min-height: 32px;
+      width: 42px;
+      min-height: 36px;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 3px 2px;
-      font-size: 0.96rem;
+      padding: 4px 3px;
+      font-size: 1rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       text-align: center;
@@ -203,14 +211,14 @@
     .step-group {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
     }
 
     .pt-btn {
-      padding: 5px 7px;
-      min-width: 28px;
-      min-height: 32px;
-      font-size: 0.8rem;
+      padding: 6px 9px;
+      min-width: 34px;
+      min-height: 36px;
+      font-size: 0.84rem;
       font-weight: 800;
       border-radius: 6px;
       line-height: 1;
@@ -376,21 +384,16 @@
       gap: 10px;
     }
 
-    .kpi-4col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
     .kpi {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 11px;
+      padding: 8px 10px;
+      min-width: 0;
     }
 
     .kpi-lbl {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -401,14 +404,14 @@
     }
 
     .kpi-val {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       margin: 2px 0;
     }
 
     .kpi-sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -607,19 +610,20 @@
         flex: 1 1 100%;
         max-width: none;
       }
+      .top-kpi-bar {
+        grid-template-columns: repeat(4, 1fr);
+        flex: 1 1 100%;
+      }
       .main-grid {
         grid-template-columns: 1fr;
       }
       .skills-4col {
         grid-template-columns: repeat(2, 1fr);
       }
-      .kpi-4col {
-        grid-template-columns: repeat(4, 1fr);
-      }
     }
 
     @media (max-width: 600px) {
-      .kpi-4col {
+      .top-kpi-bar {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -642,77 +646,7 @@
         </div>
       </div>
 
-      <div class="sets-bar" aria-label="3 Set Scores">
-        <div class="set-box active-set" id="setBox-1">
-          <button class="set-select-btn" data-set="1" type="button" title="Tap to set S1 active for auto-points">S1 ●</button>
-          <div class="set-inputs">
-            <span class="side-score">
-              <span title="MVA Set 1">M</span>
-              <input id="s1Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 1 MVA" />
-              <span class="step-group">
-                <button class="pt-btn pt-mva" data-score="s1Mva" data-delta="1" data-set-num="1" type="button" aria-label="Add point Set 1 MVA">+1</button>
-                <button class="pt-btn pt-minus" data-score="s1Mva" data-delta="-1" data-set-num="1" type="button" aria-label="Subtract point Set 1 MVA">-1</button>
-                <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="1" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 1 MVA">T</button>
-              </span>
-            </span>
-            <span class="side-score">
-              <span title="Away Set 1">A</span>
-              <input id="s1Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 1 Away" />
-              <span class="step-group">
-                <button class="pt-btn pt-away" data-score="s1Away" data-delta="1" data-set-num="1" type="button" aria-label="Add point Set 1 Away">+1</button>
-                <button class="pt-btn pt-minus" data-score="s1Away" data-delta="-1" data-set-num="1" type="button" aria-label="Subtract point Set 1 Away">-1</button>
-                <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="1" type="button" title="Log Timeout for Away" aria-label="Timeout Set 1 Away">T</button>
-              </span>
-            </span>
-          </div>
-        </div>
-        <div class="set-box" id="setBox-2">
-          <button class="set-select-btn" data-set="2" type="button" title="Tap to set S2 active for auto-points">S2</button>
-          <div class="set-inputs">
-            <span class="side-score">
-              <span title="MVA Set 2">M</span>
-              <input id="s2Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 2 MVA" />
-              <span class="step-group">
-                <button class="pt-btn pt-mva" data-score="s2Mva" data-delta="1" data-set-num="2" type="button" aria-label="Add point Set 2 MVA">+1</button>
-                <button class="pt-btn pt-minus" data-score="s2Mva" data-delta="-1" data-set-num="2" type="button" aria-label="Subtract point Set 2 MVA">-1</button>
-                <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="2" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 2 MVA">T</button>
-              </span>
-            </span>
-            <span class="side-score">
-              <span title="Away Set 2">A</span>
-              <input id="s2Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 2 Away" />
-              <span class="step-group">
-                <button class="pt-btn pt-away" data-score="s2Away" data-delta="1" data-set-num="2" type="button" aria-label="Add point Set 2 Away">+1</button>
-                <button class="pt-btn pt-minus" data-score="s2Away" data-delta="-1" data-set-num="2" type="button" aria-label="Subtract point Set 2 Away">-1</button>
-                <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="2" type="button" title="Log Timeout for Away" aria-label="Timeout Set 2 Away">T</button>
-              </span>
-            </span>
-          </div>
-        </div>
-        <div class="set-box" id="setBox-3">
-          <button class="set-select-btn" data-set="3" type="button" title="Tap to set S3 active for auto-points">S3</button>
-          <div class="set-inputs">
-            <span class="side-score">
-              <span title="MVA Set 3">M</span>
-              <input id="s3Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 3 MVA" />
-              <span class="step-group">
-                <button class="pt-btn pt-mva" data-score="s3Mva" data-delta="1" data-set-num="3" type="button" aria-label="Add point Set 3 MVA">+1</button>
-                <button class="pt-btn pt-minus" data-score="s3Mva" data-delta="-1" data-set-num="3" type="button" aria-label="Subtract point Set 3 MVA">-1</button>
-                <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="3" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 3 MVA">T</button>
-              </span>
-            </span>
-            <span class="side-score">
-              <span title="Away Set 3">A</span>
-              <input id="s3Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 3 Away" />
-              <span class="step-group">
-                <button class="pt-btn pt-away" data-score="s3Away" data-delta="1" data-set-num="3" type="button" aria-label="Add point Set 3 Away">+1</button>
-                <button class="pt-btn pt-minus" data-score="s3Away" data-delta="-1" data-set-num="3" type="button" aria-label="Subtract point Set 3 Away">-1</button>
-                <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="3" type="button" title="Log Timeout for Away" aria-label="Timeout Set 3 Away">T</button>
-              </span>
-            </span>
-          </div>
-        </div>
-      </div>
+      <div class="top-kpi-bar" id="kpiRow"></div>
     </div>
 
     <div class="main-grid">
@@ -780,7 +714,77 @@
       </div>
 
       <div class="right-col">
-        <div class="card kpi-4col" id="kpiRow"></div>
+        <div class="card sets-stack" aria-label="3 Set Scores">
+          <div class="set-box active-set" id="setBox-1">
+            <button class="set-select-btn" data-set="1" type="button" title="Tap to set S1 active for auto-points">S1 ●</button>
+            <div class="set-inputs">
+              <span class="side-score">
+                <span class="side-lbl" title="MVA Set 1">M</span>
+                <input id="s1Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 1 MVA" />
+                <span class="step-group">
+                  <button class="pt-btn pt-mva" data-score="s1Mva" data-delta="1" data-set-num="1" type="button" aria-label="Add point Set 1 MVA">+1</button>
+                  <button class="pt-btn pt-minus" data-score="s1Mva" data-delta="-1" data-set-num="1" type="button" aria-label="Subtract point Set 1 MVA">-1</button>
+                  <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="1" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 1 MVA">T</button>
+                </span>
+              </span>
+              <span class="side-score">
+                <span class="side-lbl" title="Away Set 1">A</span>
+                <input id="s1Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 1 Away" />
+                <span class="step-group">
+                  <button class="pt-btn pt-away" data-score="s1Away" data-delta="1" data-set-num="1" type="button" aria-label="Add point Set 1 Away">+1</button>
+                  <button class="pt-btn pt-minus" data-score="s1Away" data-delta="-1" data-set-num="1" type="button" aria-label="Subtract point Set 1 Away">-1</button>
+                  <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="1" type="button" title="Log Timeout for Away" aria-label="Timeout Set 1 Away">T</button>
+                </span>
+              </span>
+            </div>
+          </div>
+          <div class="set-box" id="setBox-2">
+            <button class="set-select-btn" data-set="2" type="button" title="Tap to set S2 active for auto-points">S2</button>
+            <div class="set-inputs">
+              <span class="side-score">
+                <span class="side-lbl" title="MVA Set 2">M</span>
+                <input id="s2Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 2 MVA" />
+                <span class="step-group">
+                  <button class="pt-btn pt-mva" data-score="s2Mva" data-delta="1" data-set-num="2" type="button" aria-label="Add point Set 2 MVA">+1</button>
+                  <button class="pt-btn pt-minus" data-score="s2Mva" data-delta="-1" data-set-num="2" type="button" aria-label="Subtract point Set 2 MVA">-1</button>
+                  <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="2" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 2 MVA">T</button>
+                </span>
+              </span>
+              <span class="side-score">
+                <span class="side-lbl" title="Away Set 2">A</span>
+                <input id="s2Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 2 Away" />
+                <span class="step-group">
+                  <button class="pt-btn pt-away" data-score="s2Away" data-delta="1" data-set-num="2" type="button" aria-label="Add point Set 2 Away">+1</button>
+                  <button class="pt-btn pt-minus" data-score="s2Away" data-delta="-1" data-set-num="2" type="button" aria-label="Subtract point Set 2 Away">-1</button>
+                  <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="2" type="button" title="Log Timeout for Away" aria-label="Timeout Set 2 Away">T</button>
+                </span>
+              </span>
+            </div>
+          </div>
+          <div class="set-box" id="setBox-3">
+            <button class="set-select-btn" data-set="3" type="button" title="Tap to set S3 active for auto-points">S3</button>
+            <div class="set-inputs">
+              <span class="side-score">
+                <span class="side-lbl" title="MVA Set 3">M</span>
+                <input id="s3Mva" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 3 MVA" />
+                <span class="step-group">
+                  <button class="pt-btn pt-mva" data-score="s3Mva" data-delta="1" data-set-num="3" type="button" aria-label="Add point Set 3 MVA">+1</button>
+                  <button class="pt-btn pt-minus" data-score="s3Mva" data-delta="-1" data-set-num="3" type="button" aria-label="Subtract point Set 3 MVA">-1</button>
+                  <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="3" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 3 MVA">T</button>
+                </span>
+              </span>
+              <span class="side-score">
+                <span class="side-lbl" title="Away Set 3">A</span>
+                <input id="s3Away" class="set-num" type="number" inputmode="numeric" min="0" value="0" aria-label="Set 3 Away" />
+                <span class="step-group">
+                  <button class="pt-btn pt-away" data-score="s3Away" data-delta="1" data-set-num="3" type="button" aria-label="Add point Set 3 Away">+1</button>
+                  <button class="pt-btn pt-minus" data-score="s3Away" data-delta="-1" data-set-num="3" type="button" aria-label="Subtract point Set 3 Away">-1</button>
+                  <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="3" type="button" title="Log Timeout for Away" aria-label="Timeout Set 3 Away">T</button>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
 
         <div class="card">
           <div class="tabs">
@@ -813,7 +817,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v22";
+      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v23";
 
       const ACTIONS = {
         ace: "Ace",
