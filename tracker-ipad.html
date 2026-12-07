@@ -71,8 +71,8 @@
       flex-direction: column;
       justify-content: center;
       gap: 6px;
-      min-width: 195px;
-      flex: 0 1 245px;
+      min-width: 215px;
+      flex: 0 1 285px;
     }
 
     .player-wrap {
@@ -107,7 +107,7 @@
     .toolbar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
     }
 
@@ -249,11 +249,17 @@
     .btn {
       background: var(--surface-2);
       color: var(--text);
-      padding: 7px 11px;
+      padding: 7px 10px;
       min-height: 36px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
+    }
+
+    .btn-good {
+      background: var(--good-bg);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
     }
 
     .btn-accent {
@@ -463,6 +469,13 @@
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
+    .log-row.marker-row {
+      background: rgba(34, 197, 94, 0.08);
+      padding-left: 6px;
+      padding-right: 6px;
+      border-radius: 6px;
+    }
+
     .log-row:last-child, .mini-row:last-child {
       border-bottom: none;
     }
@@ -603,6 +616,7 @@
           <input id="playerLabelInput" class="player-input" type="text" value="#6 Olivia Sanchez" aria-label="Tracked Player" />
         </div>
         <div class="toolbar">
+          <button id="startGameBtn" class="btn btn-good" type="button" title="Log game start timestamp to sync with video recording">Start Game</button>
           <button id="undoBtn" class="btn btn-accent" type="button">Undo</button>
           <button id="resetBtn" class="btn btn-danger" type="button">Reset</button>
         </div>
@@ -773,7 +787,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v17";
+      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v18";
 
       const ACTIONS = {
         ace: "Ace",
@@ -803,6 +817,15 @@
           el.style.display = "block";
           el.textContent = "Tracker error: " + (err && err.message ? err.message : String(err));
         }
+      }
+
+      function formatTimeHMS(dateObj) {
+        const d = dateObj instanceof Date ? dateObj : new Date();
+        return d.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
       }
 
       function sanitizeScore(val) {
@@ -928,6 +951,23 @@
         render();
       }
 
+      function logStartGame() {
+        const s = state.sets;
+        const nowTime = formatTimeHMS(new Date());
+        state.history.unshift({
+          key: "gameStart",
+          isMarker: true,
+          label: "Start Game (Rec Sync)",
+          setTag: "S" + state.activeSet,
+          autoScoreField: null,
+          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
+          time: nowTime
+        });
+        saveState();
+        render();
+        toast("Game start logged @ " + nowTime);
+      }
+
       function logAction(key) {
         if (!ACTIONS[key]) return;
         state.counts[key] += 1;
@@ -948,7 +988,7 @@
           setTag: "S" + state.activeSet,
           autoScoreField: autoScoreField,
           setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          time: formatTimeHMS(new Date())
         });
         saveState();
         render();
@@ -966,7 +1006,9 @@
       function undoLast() {
         const last = state.history.shift();
         if (!last) return toast("Nothing to undo");
-        if (state.counts[last.key] > 0) state.counts[last.key] -= 1;
+        if (!last.isMarker && state.counts[last.key] > 0) {
+          state.counts[last.key] -= 1;
+        }
         if (last.autoScoreField && state.sets[last.autoScoreField] > 0) {
           state.sets[last.autoScoreField] -= 1;
         }
@@ -1130,7 +1172,9 @@
           panel.innerHTML = state.history.length
             ? state.history.map(function (h) {
                 const tagPart = h.setTag ? " · " + h.setTag : "";
-                return '<div class="log-row"><span><strong>' + h.label + '</strong> <span style="color:var(--muted)">(' + (h.setsSnap || "") + tagPart + ')</span></span><span style="color:var(--muted)">' + h.time + '</span></div>';
+                const markerClass = h.isMarker ? " marker-row" : "";
+                const labelStyle = h.isMarker ? ' style="color:#86efac"' : "";
+                return '<div class="log-row' + markerClass + '"><span><strong' + labelStyle + '>' + h.label + '</strong> <span style="color:var(--muted)">(' + (h.setsSnap || "") + tagPart + ')</span></span><span style="color:var(--muted)">' + h.time + '</span></div>';
               }).join("")
             : '<div style="color:var(--muted)">No plays logged yet.</div>';
         }
@@ -1166,6 +1210,7 @@
           saveState();
           render();
         });
+        document.getElementById("startGameBtn").addEventListener("click", logStartGame);
         document.getElementById("undoBtn").addEventListener("click", undoLast);
         document.getElementById("resetBtn").addEventListener("click", resetSession);
 
