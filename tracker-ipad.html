@@ -60,19 +60,26 @@
 
     .topbar {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .player-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      min-width: 195px;
+      flex: 0 1 245px;
     }
 
     .player-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
-      min-width: 190px;
-      flex: 1 1 220px;
-      max-width: 280px;
+      width: 100%;
     }
 
     .badge {
@@ -97,11 +104,23 @@
       min-width: 0;
     }
 
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .toolbar .btn {
+      flex: 1;
+      text-align: center;
+    }
+
     .sets-bar {
       display: flex;
       align-items: stretch;
       gap: 8px;
-      flex: 2 1 560px;
+      flex: 1 1 580px;
       justify-content: center;
       flex-wrap: wrap;
     }
@@ -216,13 +235,6 @@
       border-color: rgba(148, 163, 184, 0.35);
     }
 
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
     button {
       font: inherit;
       border-radius: 8px;
@@ -237,9 +249,9 @@
     .btn {
       background: var(--surface-2);
       color: var(--text);
-      padding: 8px 12px;
-      min-height: 38px;
-      font-size: 0.86rem;
+      padding: 7px 11px;
+      min-height: 36px;
+      font-size: 0.84rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -500,6 +512,10 @@
     }
 
     @media (max-width: 860px) {
+      .player-col {
+        flex: 1 1 100%;
+        max-width: none;
+      }
       .main-grid {
         grid-template-columns: 1fr;
       }
@@ -523,9 +539,15 @@
     <div id="errBanner" class="err-banner"></div>
 
     <div class="card topbar">
-      <div class="player-wrap">
-        <span class="badge">#6</span>
-        <input id="playerLabelInput" class="player-input" type="text" value="#6 Olivia Sanchez" aria-label="Tracked Player" />
+      <div class="player-col">
+        <div class="player-wrap">
+          <span class="badge">#6</span>
+          <input id="playerLabelInput" class="player-input" type="text" value="#6 Olivia Sanchez" aria-label="Tracked Player" />
+        </div>
+        <div class="toolbar">
+          <button id="undoBtn" class="btn btn-accent" type="button">Undo</button>
+          <button id="resetBtn" class="btn btn-danger" type="button">Reset</button>
+        </div>
       </div>
 
       <div class="sets-bar" aria-label="3 Set Scores">
@@ -592,11 +614,6 @@
             </span>
           </div>
         </div>
-      </div>
-
-      <div class="toolbar">
-        <button id="undoBtn" class="btn btn-accent" type="button">Undo</button>
-        <button id="resetBtn" class="btn btn-danger" type="button">Reset</button>
       </div>
     </div>
 
@@ -686,7 +703,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v15";
+      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v16";
 
       const ACTIONS = {
         ace: "Ace",
