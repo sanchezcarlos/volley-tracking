@@ -511,6 +511,64 @@
       opacity: 1;
     }
 
+    .copy-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .copy-modal-backdrop.open {
+      display: flex;
+    }
+
+    .copy-modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .copy-modal-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .copy-modal-help {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .copy-modal-area {
+      width: 100%;
+      min-height: 170px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      resize: vertical;
+    }
+
+    .copy-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
     @media (max-width: 860px) {
       .player-col {
         flex: 1 1 100%;
@@ -699,11 +757,23 @@
     </div>
   </div>
 
+  <div id="copyModalBackdrop" class="copy-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+    <div class="copy-modal">
+      <div id="copyModalTitle" class="copy-modal-title">Text Selected for Copy</div>
+      <div class="copy-modal-help">Auto-copy isn't available here—tap the selected text and choose <strong>Copy</strong>.</div>
+      <textarea id="copyModalArea" class="copy-modal-area" readonly></textarea>
+      <div class="copy-modal-actions">
+        <button id="copyModalReselectBtn" class="btn btn-accent" type="button">Select All</button>
+        <button id="copyModalCloseBtn" class="btn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v16";
+      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v17";
 
       const ACTIONS = {
         ace: "Ace",
@@ -941,16 +1011,68 @@
         return [header].concat(lines).join("\n");
       }
 
-      function copyToClipboard(text, successMsg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
+      function execCommandCopy(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "0";
+          ta.style.width = "2em";
+          ta.style.height = "2em";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return Boolean(ok);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function openCopyModal(text, titleText) {
+        const backdrop = document.getElementById("copyModalBackdrop");
+        const titleEl = document.getElementById("copyModalTitle");
+        const area = document.getElementById("copyModalArea");
+        if (!backdrop || !area) {
+          toast("Copy unavailable");
+          return;
+        }
+        if (titleEl && titleText) titleEl.textContent = titleText;
+        area.value = text;
+        backdrop.classList.add("open");
+        area.focus();
+        area.select();
+        try {
+          area.setSelectionRange(0, text.length);
+        } catch (e) {}
+      }
+
+      function closeCopyModal() {
+        const backdrop = document.getElementById("copyModalBackdrop");
+        if (backdrop) backdrop.classList.remove("open");
+      }
+
+      function copyToClipboard(text, successMsg, modalTitle) {
+        if (execCommandCopy(text)) {
+          toast(successMsg || "Copied");
+          return;
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           navigator.clipboard.writeText(text).then(function () {
             toast(successMsg || "Copied");
           }).catch(function () {
-            toast("Copy failed");
+            openCopyModal(text, modalTitle);
           });
-        } else {
-          toast("Copy unavailable");
+          return;
         }
+        openCopyModal(text, modalTitle);
       }
 
       function render() {
@@ -1048,11 +1170,27 @@
         document.getElementById("resetBtn").addEventListener("click", resetSession);
 
         document.getElementById("copySummaryBtn").addEventListener("click", function () {
-          copyToClipboard(summaryText(), "Summary copied");
+          copyToClipboard(summaryText(), "Summary copied", "Summary Ready to Copy");
         });
 
         document.getElementById("copyLogBtn").addEventListener("click", function () {
-          copyToClipboard(playLogText(), "Play log copied");
+          copyToClipboard(playLogText(), "Play log copied", "Play Log Ready to Copy");
+        });
+
+        document.getElementById("copyModalReselectBtn").addEventListener("click", function () {
+          const area = document.getElementById("copyModalArea");
+          if (area) {
+            area.focus();
+            area.select();
+            try {
+              area.setSelectionRange(0, area.value.length);
+            } catch (e) {}
+          }
+        });
+
+        document.getElementById("copyModalCloseBtn").addEventListener("click", closeCopyModal);
+        document.getElementById("copyModalBackdrop").addEventListener("click", function (e) {
+          if (e.target.id === "copyModalBackdrop") closeCopyModal();
         });
 
         render();
