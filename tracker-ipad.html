@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>#6 Olivia Sanchez — iPad Air Tracker</title>
+  <title>VBTracker #6</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -476,6 +476,13 @@
       border-radius: 6px;
     }
 
+    .log-row.score-row {
+      background: rgba(56, 189, 248, 0.06);
+      padding-left: 6px;
+      padding-right: 6px;
+      border-radius: 6px;
+    }
+
     .log-row:last-child, .mini-row:last-child {
       border-bottom: none;
     }
@@ -787,7 +794,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v18";
+      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v20";
 
       const ACTIONS = {
         ace: "Ace",
@@ -836,6 +843,15 @@
       function sanitizeSetNum(val) {
         const n = parseInt(val, 10);
         return n === 2 || n === 3 ? n : 1;
+      }
+
+      function parseScoreField(field) {
+        const m = /^s([123])(Mva|Away)$/.exec(field);
+        if (!m) return null;
+        return {
+          setNum: parseInt(m[1], 10),
+          side: m[2] === "Mva" ? "MVA" : "Away"
+        };
       }
 
       function defaultCounts() {
@@ -951,6 +967,33 @@
         render();
       }
 
+      function appendScoreLog(field, prevVal, nextVal, setNumOverride) {
+        const info = parseScoreField(field);
+        if (!info) return;
+        const setNum = setNumOverride ? sanitizeSetNum(setNumOverride) : info.setNum;
+        const diff = nextVal - prevVal;
+        let actionDesc;
+        if (diff > 0) {
+          actionDesc = info.side + " +" + diff + " (" + prevVal + " -> " + nextVal + ")";
+        } else if (diff < 0) {
+          actionDesc = info.side + " " + diff + " (" + prevVal + " -> " + nextVal + ")";
+        } else {
+          actionDesc = info.side + " = " + nextVal;
+        }
+        const s = state.sets;
+        state.history.unshift({
+          key: "manualScore",
+          isScoreEntry: true,
+          scoreField: field,
+          prevScoreVal: prevVal,
+          label: "Manual Score: " + actionDesc,
+          setTag: "S" + setNum,
+          autoScoreField: null,
+          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
+          time: formatTimeHMS(new Date())
+        });
+      }
+
       function logStartGame() {
         const s = state.sets;
         const nowTime = formatTimeHMS(new Date());
@@ -997,8 +1040,21 @@
       function stepScorePoint(field, delta, setNum) {
         if (SET_FIELDS.indexOf(field) === -1) return;
         if (setNum) state.activeSet = sanitizeSetNum(setNum);
-        const nextVal = sanitizeScore(state.sets[field]) + (parseInt(delta, 10) || 0);
-        state.sets[field] = Math.max(0, nextVal);
+        const prevVal = sanitizeScore(state.sets[field]);
+        const nextVal = Math.max(0, prevVal + (parseInt(delta, 10) || 0));
+        state.sets[field] = nextVal;
+        appendScoreLog(field, prevVal, nextVal, setNum);
+        saveState();
+        render();
+      }
+
+      function handleDirectScoreChange(field, rawValue) {
+        if (SET_FIELDS.indexOf(field) === -1) return;
+        const prevVal = sanitizeScore(state.sets[field]);
+        const nextVal = sanitizeScore(rawValue);
+        if (nextVal === prevVal) return;
+        state.sets[field] = nextVal;
+        appendScoreLog(field, prevVal, nextVal);
         saveState();
         render();
       }
@@ -1006,7 +1062,9 @@
       function undoLast() {
         const last = state.history.shift();
         if (!last) return toast("Nothing to undo");
-        if (!last.isMarker && state.counts[last.key] > 0) {
+        if (last.isScoreEntry && last.scoreField && typeof last.prevScoreVal === "number") {
+          state.sets[last.scoreField] = sanitizeScore(last.prevScoreVal);
+        } else if (!last.isMarker && state.counts[last.key] > 0) {
           state.counts[last.key] -= 1;
         }
         if (last.autoScoreField && state.sets[last.autoScoreField] > 0) {
@@ -1172,8 +1230,10 @@
           panel.innerHTML = state.history.length
             ? state.history.map(function (h) {
                 const tagPart = h.setTag ? " · " + h.setTag : "";
-                const markerClass = h.isMarker ? " marker-row" : "";
-                const labelStyle = h.isMarker ? ' style="color:#86efac"' : "";
+                const markerClass = h.isMarker ? " marker-row" : (h.isScoreEntry ? " score-row" : "");
+                const labelStyle = h.isMarker
+                  ? ' style="color:#86efac"'
+                  : (h.isScoreEntry ? ' style="color:#7dd3fc"' : "");
                 return '<div class="log-row' + markerClass + '"><span><strong' + labelStyle + '>' + h.label + '</strong> <span style="color:var(--muted)">(' + (h.setsSnap || "") + tagPart + ')</span></span><span style="color:var(--muted)">' + h.time + '</span></div>';
               }).join("")
             : '<div style="color:var(--muted)">No plays logged yet.</div>';
@@ -1195,9 +1255,8 @@
           saveState();
         });
         SET_FIELDS.forEach(function (f) {
-          document.getElementById(f).addEventListener("input", function (e) {
-            state.sets[f] = sanitizeScore(e.target.value);
-            saveState();
+          document.getElementById(f).addEventListener("change", function (e) {
+            handleDirectScoreChange(f, e.target.value);
           });
         });
         document.getElementById("tabStatsBtn").addEventListener("click", function () {
