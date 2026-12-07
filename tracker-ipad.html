@@ -133,8 +133,8 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 8px;
-      flex: 1 1 185px;
-      min-width: 185px;
+      flex: 1 1 210px;
+      min-width: 210px;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -180,7 +180,7 @@
     }
 
     .set-num {
-      width: 38px;
+      width: 36px;
       min-height: 32px;
       background: var(--bg);
       color: var(--text);
@@ -207,10 +207,10 @@
     }
 
     .pt-btn {
-      padding: 5px 8px;
-      min-width: 30px;
+      padding: 5px 7px;
+      min-width: 28px;
       min-height: 32px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       border-radius: 6px;
       line-height: 1;
@@ -233,6 +233,12 @@
       background: rgba(148, 163, 184, 0.16);
       color: #cbd5e1;
       border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .pt-timeout {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
     button {
@@ -483,6 +489,13 @@
       border-radius: 6px;
     }
 
+    .log-row.timeout-row {
+      background: rgba(245, 158, 11, 0.08);
+      padding-left: 6px;
+      padding-right: 6px;
+      border-radius: 6px;
+    }
+
     .log-row:last-child, .mini-row:last-child {
       border-bottom: none;
     }
@@ -623,7 +636,7 @@
           <input id="playerLabelInput" class="player-input" type="text" value="#6 Olivia Sanchez" aria-label="Tracked Player" />
         </div>
         <div class="toolbar">
-          <button id="startGameBtn" class="btn btn-good" type="button" title="Log game start timestamp to sync with video recording">Start Game</button>
+          <button id="startSetBtn" class="btn btn-good" type="button" title="Log active set start timestamp to sync with video recording">Start Set</button>
           <button id="undoBtn" class="btn btn-accent" type="button">Undo</button>
           <button id="resetBtn" class="btn btn-danger" type="button">Reset</button>
         </div>
@@ -639,6 +652,7 @@
               <span class="step-group">
                 <button class="pt-btn pt-mva" data-score="s1Mva" data-delta="1" data-set-num="1" type="button" aria-label="Add point Set 1 MVA">+1</button>
                 <button class="pt-btn pt-minus" data-score="s1Mva" data-delta="-1" data-set-num="1" type="button" aria-label="Subtract point Set 1 MVA">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="1" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 1 MVA">T</button>
               </span>
             </span>
             <span class="side-score">
@@ -647,6 +661,7 @@
               <span class="step-group">
                 <button class="pt-btn pt-away" data-score="s1Away" data-delta="1" data-set-num="1" type="button" aria-label="Add point Set 1 Away">+1</button>
                 <button class="pt-btn pt-minus" data-score="s1Away" data-delta="-1" data-set-num="1" type="button" aria-label="Subtract point Set 1 Away">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="1" type="button" title="Log Timeout for Away" aria-label="Timeout Set 1 Away">T</button>
               </span>
             </span>
           </div>
@@ -660,6 +675,7 @@
               <span class="step-group">
                 <button class="pt-btn pt-mva" data-score="s2Mva" data-delta="1" data-set-num="2" type="button" aria-label="Add point Set 2 MVA">+1</button>
                 <button class="pt-btn pt-minus" data-score="s2Mva" data-delta="-1" data-set-num="2" type="button" aria-label="Subtract point Set 2 MVA">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="2" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 2 MVA">T</button>
               </span>
             </span>
             <span class="side-score">
@@ -668,6 +684,7 @@
               <span class="step-group">
                 <button class="pt-btn pt-away" data-score="s2Away" data-delta="1" data-set-num="2" type="button" aria-label="Add point Set 2 Away">+1</button>
                 <button class="pt-btn pt-minus" data-score="s2Away" data-delta="-1" data-set-num="2" type="button" aria-label="Subtract point Set 2 Away">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="2" type="button" title="Log Timeout for Away" aria-label="Timeout Set 2 Away">T</button>
               </span>
             </span>
           </div>
@@ -681,6 +698,7 @@
               <span class="step-group">
                 <button class="pt-btn pt-mva" data-score="s3Mva" data-delta="1" data-set-num="3" type="button" aria-label="Add point Set 3 MVA">+1</button>
                 <button class="pt-btn pt-minus" data-score="s3Mva" data-delta="-1" data-set-num="3" type="button" aria-label="Subtract point Set 3 MVA">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="MVA" data-set-num="3" type="button" title="Log Timeout for MVA" aria-label="Timeout Set 3 MVA">T</button>
               </span>
             </span>
             <span class="side-score">
@@ -689,6 +707,7 @@
               <span class="step-group">
                 <button class="pt-btn pt-away" data-score="s3Away" data-delta="1" data-set-num="3" type="button" aria-label="Add point Set 3 Away">+1</button>
                 <button class="pt-btn pt-minus" data-score="s3Away" data-delta="-1" data-set-num="3" type="button" aria-label="Subtract point Set 3 Away">-1</button>
+                <button class="pt-btn pt-timeout" data-timeout-team="Away" data-set-num="3" type="button" title="Log Timeout for Away" aria-label="Timeout Set 3 Away">T</button>
               </span>
             </span>
           </div>
@@ -794,7 +813,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v20";
+      const STORAGE_KEY = "olivia_sanchez_vb_ipad1_v22";
 
       const ACTIONS = {
         ace: "Ace",
@@ -994,21 +1013,42 @@
         });
       }
 
-      function logStartGame() {
+      function logTimeout(teamName, setNumOverride) {
+        const cleanTeam = teamName === "Away" ? "Away" : "MVA";
+        const setNum = setNumOverride ? sanitizeSetNum(setNumOverride) : state.activeSet;
+        if (setNumOverride) state.activeSet = setNum;
         const s = state.sets;
         const nowTime = formatTimeHMS(new Date());
         state.history.unshift({
-          key: "gameStart",
-          isMarker: true,
-          label: "Start Game (Rec Sync)",
-          setTag: "S" + state.activeSet,
+          key: "timeout",
+          isTimeout: true,
+          label: "Timeout — " + cleanTeam,
+          setTag: "S" + setNum,
           autoScoreField: null,
           setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
           time: nowTime
         });
         saveState();
         render();
-        toast("Game start logged @ " + nowTime);
+        toast("Timeout logged for " + cleanTeam);
+      }
+
+      function logStartSet() {
+        const s = state.sets;
+        const nowTime = formatTimeHMS(new Date());
+        const setNum = state.activeSet;
+        state.history.unshift({
+          key: "setStart",
+          isMarker: true,
+          label: "Start Set " + setNum + " (Rec Sync)",
+          setTag: "S" + setNum,
+          autoScoreField: null,
+          setsSnap: s.s1Mva + "-" + s.s1Away + " / " + s.s2Mva + "-" + s.s2Away + " / " + s.s3Mva + "-" + s.s3Away,
+          time: nowTime
+        });
+        saveState();
+        render();
+        toast("Start Set " + setNum + " logged @ " + nowTime);
       }
 
       function logAction(key) {
@@ -1064,7 +1104,7 @@
         if (!last) return toast("Nothing to undo");
         if (last.isScoreEntry && last.scoreField && typeof last.prevScoreVal === "number") {
           state.sets[last.scoreField] = sanitizeScore(last.prevScoreVal);
-        } else if (!last.isMarker && state.counts[last.key] > 0) {
+        } else if (!last.isMarker && !last.isTimeout && state.counts[last.key] > 0) {
           state.counts[last.key] -= 1;
         }
         if (last.autoScoreField && state.sets[last.autoScoreField] > 0) {
@@ -1230,10 +1270,12 @@
           panel.innerHTML = state.history.length
             ? state.history.map(function (h) {
                 const tagPart = h.setTag ? " · " + h.setTag : "";
-                const markerClass = h.isMarker ? " marker-row" : (h.isScoreEntry ? " score-row" : "");
+                const markerClass = h.isMarker
+                  ? " marker-row"
+                  : (h.isScoreEntry ? " score-row" : (h.isTimeout ? " timeout-row" : ""));
                 const labelStyle = h.isMarker
                   ? ' style="color:#86efac"'
-                  : (h.isScoreEntry ? ' style="color:#7dd3fc"' : "");
+                  : (h.isScoreEntry ? ' style="color:#7dd3fc"' : (h.isTimeout ? ' style="color:#fcd34d"' : ""));
                 return '<div class="log-row' + markerClass + '"><span><strong' + labelStyle + '>' + h.label + '</strong> <span style="color:var(--muted)">(' + (h.setsSnap || "") + tagPart + ')</span></span><span style="color:var(--muted)">' + h.time + '</span></div>';
               }).join("")
             : '<div style="color:var(--muted)">No plays logged yet.</div>';
@@ -1249,6 +1291,9 @@
         });
         document.querySelectorAll(".pt-btn[data-score]").forEach(function (b) {
           b.addEventListener("click", function () { stepScorePoint(b.dataset.score, b.dataset.delta, b.dataset.setNum); });
+        });
+        document.querySelectorAll(".pt-timeout[data-timeout-team]").forEach(function (b) {
+          b.addEventListener("click", function () { logTimeout(b.dataset.timeoutTeam, b.dataset.setNum); });
         });
         document.getElementById("playerLabelInput").addEventListener("input", function (e) {
           state.playerLabel = e.target.value.trim() || "#6 Olivia Sanchez";
@@ -1269,7 +1314,7 @@
           saveState();
           render();
         });
-        document.getElementById("startGameBtn").addEventListener("click", logStartGame);
+        document.getElementById("startSetBtn").addEventListener("click", logStartSet);
         document.getElementById("undoBtn").addEventListener("click", undoLast);
         document.getElementById("resetBtn").addEventListener("click", resetSession);
 
